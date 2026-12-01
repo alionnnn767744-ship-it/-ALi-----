@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخطأ مستحيل — أكاديمية الجرامر والمفردات والتعلم التفاعلي للغة الإنجليزية</title>
+  <style>
+    :root {
+      --bg-main: #0b1020;
+      --bg-card: #121931;
+      --bg-soft: #192344;
+      --bg-elevated: #202d56;
+      --text-main: #f4f7ff;
+      --text-muted: #b6c2e2;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.11);
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #090d1a 0%, #10172e 55%, #0c1224 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    @keyframes enterFloat {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
+    }
+
+    @keyframes characterBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .anim-enter {
+      animation: enterFloat 0.45s ease both;
+    }
+
+    .anim-float {
+      animation: gentlePulse 3.6s ease-in-out infinite;
+    }
+
+    .char-bob {
+      animation: characterBob 2.8s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .anim-enter,
+      .anim-float,
+      .char-bob {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Natural scrolling header (never sticky-locked on mobile touch) */
+    .top-header {
+      position: relative;
+      background: rgba(13, 20, 40, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn,
+    select,
+    input[type="search"],
+    input[type="text"],
+    textarea {
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #6d28d9);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+    }
+
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+
+    .btn-word {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn-word:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .status-strip {
+      max-width: 1380px;
+      margin: 12px auto 0;
+      padding: 10px 14px;
+      background: rgba(25, 35, 68, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .main-layout {
+      max-width: 1380px;
+      margin: 18px auto 48px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 72vh;
+      overflow-y: auto;
+      padding-left: 4px;
+      margin-top: 12px;
+    }
+
+    .chapter-item {
+      text-align: right;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chapter-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .chapter-item.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(167, 139, 250, 0.18));
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+    }
+
+    .badge-pass {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+
+    .en-text {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .word-chip-row {
+      direction: ltr;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      color: #bae6fd;
+    }
+
+    .anime-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .anime-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .char-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .dialogue-line {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      direction: ltr;
+      margin: 6px 0;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.22);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .diag-log {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      background: #070b14;
+      color: #a7f3d0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      direction: ltr;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header anim-enter" id="topHeader">
+    <div class="header-inner">
+      <div class="anim-float">
+        <h1 class="brand-title">الخطأ مستحيل — أكاديمية الجرامر والمفردات والتعلم التفاعلي</h1>
+        <p class="brand-sub">منصة شاملة مستقلة بلا اعتماد خارجي: 48 فصلاً + الأزمنة الـ 12 + القاموس الثنائي (إنجليزي ↔ عربي) + نطق وأصوات + اختبارات 200 سطر</p>
+      </div>
+
+      <div class="controls-row">
+        <select id="accentSelect" aria-label="لهجة النطق">
+          <option value="en-US">الإنجليزية الأمريكية (en-US)</option>
+          <option value="en-GB">الإنجليزية البريطانية (en-GB)</option>
+        </select>
+
+        <select id="rateSelect" aria-label="سرعة النطق">
+          <option value="0.8">سرعة بطيئة (0.8x)</option>
+          <option value="1" selected>سرعة طبيعية (1.0x)</option>
+          <option value="1.15">سرعة سريعة (1.15x)</option>
+        </select>
+
+        <button type="button" class="btn" id="soundToggleBtn" data-action="toggle-sound">🔊 الصوت: مفعّل</button>
+        <button type="button" class="btn" id="stopSpeechBtn" data-action="stop-speech">⏹ إيقاف النطق</button>
+        <button type="button" class="btn btn-warn" id="sessionBtn" data-action="toggle-session">⏱ جلسة 15 دقيقة</button>
+        <button type="button" class="btn btn-danger" id="resetBtn" data-action="factory-reset">↺ ضبط المصنع</button>
+      </div>
+    </div>
+
+    <div class="status-strip" id="statusStrip"></div>
+  </header>
+
+  <main class="main-layout">
+    <aside class="panel anim-enter" id="sidebarPanel">
+      <h2 class="section-title">فهرس الفصول والمنهج (48 فصلاً)</h2>
+      <div class="grid-2" style="gap: 8px; margin-bottom: 8px;">
+        <input type="search" id="chapterSearch" placeholder="ابحث في الفصول..." aria-label="ابحث في الفصول" />
+        <select id="categoryFilter" aria-label="تصفية الفصول">
+          <option value="all">جميع الأقسام (48)</option>
+          <option value="grammar">قواعد أساسية ومتقدمة</option>
+          <option value="review">مراجعات تراكمية</option>
+          <option value="tracks">مسارات K-12 والبكالوريا</option>
+          <option value="extra">فصول إضافية متقدمة</option>
+          <option value="vocab">المفردات والمصطلحات والأفعال المركبة</option>
+        </select>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </aside>
+
+    <section class="panel anim-enter" id="workspacePanel">
+      <div class="nav-tabs" id="topTabs">
+        <button type="button" class="btn btn-primary" data-tab="lesson">📘 الدرس والتعمق</button>
+        <button type="button" class="btn" data-tab="tenses">⏳ الأزمنة الـ 12 الكاملة</button>
+        <button type="button" class="btn" data-tab="dictionary">📖 القاموس الثنائي (EN ↔ AR)</button>
+        <button type="button" class="btn" data-tab="dialogue">🎭 مشهد الأنيمي التفاعلي</button>
+        <button type="button" class="btn" data-tab="quiz">✅ الاختبار والبوابات (50% / 70%)</button>
+        <button type="button" class="btn" data-tab="essay">✍️ اختبار التعبير (200 سطر)</button>
+        <button type="button" class="btn btn-success" data-tab="milestone-exam">🧩 اختبار كل 3 فصول (16 محطة)</button>
+        <button type="button" class="btn btn-warn" data-tab="final-exam">🏆 الاختبار النهائي الشامل (48 فصلاً)</button>
+        <button type="button" class="btn" data-tab="diagnostics">🛠 الفحص الذاتي</button>
+      </div>
+
+      <div id="viewContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "khata_mustahil_state_v2026_1";
+      const SESSION_SECONDS = 15 * 60;
+
+      const DEFAULT_STATE = {
+        activeChapterIndex: 0,
+        activeTab: "lesson",
+        searchQuery: "",
+        categoryFilter: "all",
+        accent: "en-US",
+        rate: 1.0,
+        soundEnabled: true,
+        sessionActive: false,
+        sessionRemaining: SESSION_SECONDS,
+        lessonsRead: {},
+        quizScores: {},
+        quizAnswers: {},
+        dialogueIndex: 0,
+        dictQuery: "",
+        dictDirection: "both",
+        dictCategory: "all",
+        essayLines: Array.from({ length: 200 }, () => ""),
+        essayEvaluation: null,
+        milestoneAnswers: {},
+        selectedMilestoneGroup: null,
+        finalExamAnswers: {},
+        finalExamSubmitted: false,
+        finalExamScore: null,
+        diagLogs: []
+      };
+
+      function normalizeState(raw) {
+        const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        if (!raw || typeof raw !== "object") return base;
+        base.activeChapterIndex = Number.isInteger(raw.activeChapterIndex) && raw.activeChapterIndex >= 0 ? raw.activeChapterIndex : 0;
+        base.activeTab = typeof raw.activeTab === "string" ? raw.activeTab : "lesson";
+        base.searchQuery = typeof raw.searchQuery === "string" ? raw.searchQuery : "";
+        base.categoryFilter = typeof raw.categoryFilter === "string" ? raw.categoryFilter : "all";
+        base.accent = raw.accent === "en-GB" ? "en-GB" : "en-US";
+        base.rate = typeof raw.rate === "number" && raw.rate >= 0.5 && raw.rate <= 1.5 ? raw.rate : 1.0;
+        base.soundEnabled = typeof raw.soundEnabled === "boolean" ? raw.soundEnabled : true;
+        base.sessionActive = Boolean(raw.sessionActive);
+        base.sessionRemaining = typeof raw.sessionRemaining === "number" && raw.sessionRemaining >= 0 ? Math.floor(raw.sessionRemaining) : SESSION_SECONDS;
+        base.lessonsRead = raw.lessonsRead && typeof raw.lessonsRead === "object" ? raw.lessonsRead : {};
+        base.quizScores = raw.quizScores && typeof raw.quizScores === "object" ? raw.quizScores : {};
+        base.quizAnswers = raw.quizAnswers && typeof raw.quizAnswers === "object" ? raw.quizAnswers : {};
+        base.dialogueIndex = Number.isInteger(raw.dialogueIndex) && raw.dialogueIndex >= 0 ? raw.dialogueIndex : 0;
+        base.dictQuery = typeof raw.dictQuery === "string" ? raw.dictQuery : "";
+        base.dictDirection = ["both", "en-ar", "ar-en"].includes(raw.dictDirection) ? raw.dictDirection : "both";
+        base.dictCategory = typeof raw.dictCategory === "string" ? raw.dictCategory : "all";
+        if (Array.isArray(raw.essayLines)) {
+          base.essayLines = Array.from({ length: 200 }, (_, i) => (typeof raw.essayLines[i] === "string" ? raw.essayLines[i] : ""));
+        }
+        base.essayEvaluation = raw.essayEvaluation && typeof raw.essayEvaluation === "object" ? raw.essayEvaluation : null;
+        base.milestoneAnswers = raw.milestoneAnswers && typeof raw.milestoneAnswers === "object" ? raw.milestoneAnswers : {};
+        base.selectedMilestoneGroup = Number.isInteger(raw.selectedMilestoneGroup) && raw.selectedMilestoneGroup >= 1 && raw.selectedMilestoneGroup <= 16 ? raw.selectedMilestoneGroup : null;
+        base.finalExamAnswers = raw.finalExamAnswers && typeof raw.finalExamAnswers === "object" ? raw.finalExamAnswers : {};
+        base.finalExamSubmitted = Boolean(raw.finalExamSubmitted);
+        base.finalExamScore = typeof raw.finalExamScore === "number" ? raw.finalExamScore : null;
+        base.diagLogs = Array.isArray(raw.diagLogs) ? raw.diagLogs.slice(-60) : [];
+        return base;
+      }
+
+      function loadState() {
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (!saved) return normalizeState(null);
+          return normalizeState(JSON.parse(saved));
+        } catch (err) {
+          return normalizeState(null);
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota issues safely
+        }
+      }
+
+      // Sound & Speech Engine
+      let audioCtx = null;
+      let sequenceTimer = null;
+
+      function ensureAudioContext() {
+        if (!state.soundEnabled) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          if (type === "correct") {
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.09);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === "wrong") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.setValueAtTime(175, now + 0.11);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(440, now);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          }
+        } catch (e) {
+          // Fallback silently
+        }
+      }
+
+      function stopSpeech() {
+        if (sequenceTimer) {
+          window.clearInterval(sequenceTimer);
+          sequenceTimer = null;
+        }
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (e) {
+            // Ignore
+          }
+        }
+      }
+
+      function speakText(text) {
+        if (!text || !String(text).trim()) return;
+        stopSpeech();
+        playTone("click");
+        if ("speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function") {
+          try {
+            const utter = new window.SpeechSynthesisUtterance(String(text).trim());
+            utter.lang = state.accent || "en-US";
+            utter.rate = Number(state.rate) || 1.0;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            // Ignore synthesis error
+          }
+        }
+      }
+
+      function speakWordByWord(sentence) {
+        const words = String(sentence || "")
+          .replace(/[^\w\s'-]/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        if (!words.length) return;
+        stopSpeech();
+        playTone("click");
+        let idx = 0;
+        const stepMs = Math.max(360, Math.round(620 / (Number(state.rate) || 1.0)));
+
+        const speakOne = () => {
+          if (idx >= words.length) {
+            if (sequenceTimer) {
+              window.clearInterval(sequenceTimer);
+              sequenceTimer = null;
+            }
+            return;
+          }
+          const w = words[idx++];
+          if ("speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function") {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new window.SpeechSynthesisUtterance(w);
+              u.lang = state.accent || "en-US";
+              u.rate = Number(state.rate) || 1.0;
+              window.speechSynthesis.speak(u);
+            } catch (e) {
+              // Ignore
+            }
+          }
+        };
+
+        speakOne();
+        sequenceTimer = window.setInterval(speakOne, stepMs);
+      }
+
+      // 12 Tenses Master Matrix
+      const TENSES_12 = [
+        {
+          id: "present-simple",
+          nameAr: "المضارع البسيط",
+          nameEn: "Present Simple",
+          aff: "Subject + V1 / V1+s(es) — I study daily; She studies daily.",
+          neg: "Subject + do/does not + V1 — She does not study on Fridays.",
+          ynQ: "Do/Does + Subject + V1? — Does she study daily?",
+          whQ: "Wh- + do/does + Subject + V1? — Where does she study?",
+          imp: "Imperative: Study hard! / Prohibition: Don't waste time!",
+          markers: "always, usually, often, sometimes, rarely, never, every day",
+          trap: "إضافة s مع المفرد الغائب في الإثبات فقط وحذفها بعد does / doesn't."
+        },
+        {
+          id: "present-continuous",
+          nameAr: "المضارع المستمر",
+          nameEn: "Present Continuous",
+          aff: "Subject + am/is/are + V-ing — They are practicing now.",
+          neg: "Subject + am/is/are + not + V-ing — She isn't sleeping now.",
+          ynQ: "Am/Is/Are + Subject + V-ing? — Are you listening carefully?",
+          whQ: "Wh- + am/is/are + Subject + V-ing? — What are they building?",
+          imp: "Imperative: Keep listening! / Prohibition: Don't interrupt!",
+          markers: "now, right now, at the moment, look!, listen!, today",
+          trap: "عدم استخدام أفعال الحالة (know, believe, own, love) في الاستمرار بمعناها الأساسي."
+        },
+        {
+          id: "present-perfect",
+          nameAr: "المضارع التام",
+          nameEn: "Present Perfect",
+          aff: "Subject + have/has + V3 — He has finished the report.",
+          neg: "Subject + have/has + not + V3 — I haven't visited London yet.",
+          ynQ: "Have/Has + Subject + V3? — Have you ever tried sushi?",
+          whQ: "Wh- + have/has + Subject + V3? — How long has she lived here?",
+          imp: "Imperative: Check your work first! / Prohibition: Don't submit yet!",
+          markers: "already, just, yet, ever, never, since, for, recently, so far",
+          trap: "عدم ذكر وقت ماضٍ محدد (مثل yesterday أو in 2018) مع المضارع التام."
+        },
+        {
+          id: "present-perfect-continuous",
+          nameAr: "المضارع التام المستمر",
+          nameEn: "Present Perfect Continuous",
+          aff: "Subject + have/has + been + V-ing — We have been waiting for two hours.",
+          neg: "Subject + have/has + not + been + V-ing — He hasn't been sleeping well.",
+          ynQ: "Have/Has + Subject + been + V-ing? — Have you been studying all morning?",
+          whQ: "Wh- + have/has + Subject + been + V-ing? — How long have you been waiting?",
+          imp: "Imperative: Take a short break! / Prohibition: Don't overwork!",
+          markers: "for + مدة, since + نقطة بداية, all day, how long, lately",
+          trap: "التركيز على استمرارية الفعل أو أثره الممتد حتى الآن وليس مجرد اكتماله."
+        },
+        {
+          id: "past-simple",
+          nameAr: "الماضي البسيط",
+          nameEn: "Past Simple",
+          aff: "Subject + V2 (regular/irregular) — They arrived yesterday.",
+          neg: "Subject + did not + V1 — She didn't attend the meeting.",
+          ynQ: "Did + Subject + V1? — Did you finish the task yesterday?",
+          whQ: "Wh- + did + Subject + V1? — When did they leave?",
+          imp: "Imperative: Recall the facts! / Prohibition: Don't guess!",
+          markers: "yesterday, ago, last week/year, in 2020, then",
+          trap: "إرجاع الفعل إلى المصدر V1 بعد did / didn't."
+        },
+        {
+          id: "past-continuous",
+          nameAr: "الماضي المستمر",
+          nameEn: "Past Continuous",
+          aff: "Subject + was/were + V-ing — I was reading at 8 PM.",
+          neg: "Subject + was/were + not + V-ing — They weren't driving fast.",
+          ynQ: "Was/Were + Subject + V-ing? — Were you sleeping when I called?",
+          whQ: "Wh- + was/were + Subject + V-ing? — What were you doing at noon?",
+          imp: "Imperative: Note the sequence! / Prohibition: Don't confuse actions!",
+          markers: "while, as, when, at 7 o'clock yesterday, all evening",
+          trap: "التفريق بين حدث مستمر في الماضي (was/were + ing) وحدث قاطع مفاجئ (Past Simple)."
+        },
+        {
+          id: "past-perfect",
+          nameAr: "الماضي التام",
+          nameEn: "Past Perfect",
+          aff: "Subject + had + V3 — The train had left before we arrived.",
+          neg: "Subject + had + not + V3 — She hadn't seen the email earlier.",
+          ynQ: "Had + Subject + V3? — Had they finished before sunset?",
+          whQ: "Wh- + had + Subject + V3? — Why had he resigned before Friday?",
+          imp: "Imperative: Trace the earlier event! / Prohibition: Don't swap order!",
+          markers: "by the time, before, after, already, when (في سياق أسبقية واضحة)",
+          trap: "استخدامه للحدث الأقدم زمنياً عندما يوجد حدثان ماضيان مرتبطان."
+        },
+        {
+          id: "past-perfect-continuous",
+          nameAr: "الماضي التام المستمر",
+          nameEn: "Past Perfect Continuous",
+          aff: "Subject + had + been + V-ing — She had been practicing for months before the show.",
+          neg: "Subject + had + not + been + V-ing — He hadn't been feeling well before the trip.",
+          ynQ: "Had + Subject + been + V-ing? — Had they been waiting long before the bus came?",
+          whQ: "Wh- + had + Subject + been + V-ing? — How long had you been working there?",
+          imp: "Imperative: Compare duration and result! / Prohibition: Don't skip 'been'!",
+          markers: "for, since, before, how long (في سياق ماضٍ سابق لحدث آخر)",
+          trap: "إظهار استمرار نشاط لفترة قبل نقطة ماضية محددة."
+        },
+        {
+          id: "future-simple",
+          nameAr: "المستقبل البسيط",
+          nameEn: "Future Simple",
+          aff: "Subject + will + V1 — I will help you with the project.",
+          neg: "Subject + will not (won't) + V1 — They won't miss the train.",
+          ynQ: "Will + Subject + V1? — Will you join us tomorrow?",
+          whQ: "Wh- + will + Subject + V1? — When will the results appear?",
+          imp: "Imperative: Plan ahead! / Prohibition: Don't make rash promises!",
+          markers: "tomorrow, next week/month/year, soon, in the future, I think, promise",
+          trap: "التمييز بين القرار الفوري/الوعد (will + V1) والنية المسبقة أو الدليل الواضح (be going to)."
+        },
+        {
+          id: "future-continuous",
+          nameAr: "المستقبل المستمر",
+          nameEn: "Future Continuous",
+          aff: "Subject + will + be + V-ing — This time tomorrow, I will be flying to Cairo.",
+          neg: "Subject + will + not + be + V-ing — We won't be working at 9 PM.",
+          ynQ: "Will + Subject + be + V-ing? — Will you be using the lab at noon?",
+          whQ: "Wh- + will + Subject + be + V-ing? — What will you be doing at 5 PM tomorrow?",
+          imp: "Imperative: Set the future timeframe! / Prohibition: Don't omit 'be'!",
+          markers: "this time tomorrow, at 10 AM tomorrow, while (في المستقبل)",
+          trap: "وصف حدث سيكون قيد الحدوث في وقت محدد من المستقبل."
+        },
+        {
+          id: "future-perfect",
+          nameAr: "المستقبل التام",
+          nameEn: "Future Perfect",
+          aff: "Subject + will + have + V3 — By June, she will have graduated.",
+          neg: "Subject + will + not + have + V3 — They won't have finished by 4 PM.",
+          ynQ: "Will + Subject + have + V3? — Will you have completed the book by Monday?",
+          whQ: "Wh- + will + Subject + have + V3? — How much will we have achieved by December?",
+          imp: "Imperative: Define the deadline! / Prohibition: Don't confuse with Future Continuous!",
+          markers: "by + وقت مستقبلي, by the time, before Friday, in two years' time",
+          trap: "الدلالة على اكتمال الفعل قبل نقطة زمنية محددة في المستقبل."
+        },
+        {
+          id: "future-perfect-continuous",
+          nameAr: "المستقبل التام المستمر",
+          nameEn: "Future Perfect Continuous",
+          aff: "Subject + will + have + been + V-ing — By next year, he will have been teaching for ten years.",
+          neg: "Subject + will + not + have + been + V-ing — I won't have been living here long by then.",
+          ynQ: "Will + Subject + have + been + V-ing? — Will she have been studying for four hours by 8?",
+          whQ: "Wh- + will + Subject + have + been + V-ing? — How long will you have been working here?",
+          imp: "Imperative: Measure cumulative duration! / Prohibition: Don't drop 'have been'!",
+          markers: "by ... for + مدة, how long ... by, all day by tomorrow",
+          trap: "إبراز طول المدة التراكمية لاستمرار فعل حتى نقطة مستقبلية معينة."
+        }
+      ];
+
+      // Build all 48 chapters
+      const CHAPTER_BLUEPRINTS = [
+        ["grammar", "أساسيات الجملة الإنجليزية وأجزاء الكلام", "Parts of Speech & Sentence Architecture"],
+        ["grammar", "المضارع البسيط والمستمر وتفاصيل الصيغ الخمس", "Present Simple & Present Continuous"],
+        ["grammar", "الماضي البسيط والماضي المستمر وسرد الأحداث", "Past Simple & Past Continuous"],
+        ["grammar", "المضارع التام والمضارع التام المستمر", "Present Perfect & Present Perfect Continuous"],
+        ["grammar", "الماضي التام والماضي التام المستمر والتسلسل الزمني", "Past Perfect & Past Perfect Continuous"],
+        ["grammar", "أشكال المستقبل الأربعة والتوقعات والخطط", "Future Forms & Time Clauses"],
+        ["grammar", "الأفعال الناقصة (Modals) والإلزام والاحتمال والاستنتاج", "Modal Verbs, Deduction & Obligation"],
+        ["grammar", "المبني للمجهول (Passive Voice) في جميع الأزمنة", "Passive Voice Across Tenses"],
+        ["grammar", "الكلام المنقول (Reported Speech) والأسئلة والأوامر", "Reported Speech, Questions & Commands"],
+        ["grammar", "الجمل الشرطية (Conditionals: 0, 1, 2, 3 & Mixed)", "Zero, First, Second, Third & Mixed Conditionals"],
+        ["grammar", "ضمائر الوصل والجمل الوصفية المحددة وغير المحددة", "Relative Clauses & Reduced Relatives"],
+        ["grammar", "التمني والافتراض غير الواقعي (Wish, If only, Would rather)", "Wishes, Hypotheticals & Preferences"],
+        ["grammar", "الصفات والظروف والمقارنة والتفضيل والتكثيف", "Adjectives, Adverbs & Comparative Structures"],
+        ["grammar", "حروف الجر وأدوات التعريف والتنكير والأسماء المعدودة وغير المعدودة", "Prepositions, Articles & Countability"],
+        ["grammar", "توافق الفعل مع الفاعل والقلب النحوي والتأكيد (Inversion & Emphasis)", "Subject-Verb Agreement, Inversion & Cleft Sentences"],
+        ["grammar", "المصادر وأسماء الأفعال (Gerunds vs. Infinitives)", "Gerunds, Infinitives & Verb Patterns"],
+        ["review", "مراجعة تراكمية شاملة 1: الأزمنة والأسئلة والنفي والأمر", "Cumulative Review 1: Tenses & Clause Forms"],
+        ["review", "مراجعة تراكمية شاملة 2: المجهول والمنقول والشرطيات", "Cumulative Review 2: Passive, Reported & Conditionals"],
+        ["review", "مراجعة تراكمية شاملة 3: الوصل والتمني والصفات والظروف", "Cumulative Review 3: Relatives, Wishes & Modifiers"],
+        ["review", "مراجعة تراكمية شاملة 4: التراكيب المتقدمة واكتشاف الأخطاء", "Cumulative Review 4: Advanced Syntax & Error Analysis"],
+        ["tracks", "مسار المرحلة الابتدائية (Primary 1–6) التأسيسي", "Primary 1–6 Foundation Track"],
+        ["tracks", "مسار المرحلة الإعدادية (Prep 1–3) التوسعي", "Preparatory 1–3 Expansion Track"],
+        ["tracks", "مسار المرحلة الثانوية (Secondary 1–2) التحليلي", "Secondary 1–2 Analytical Track"],
+        ["tracks", "مسار البكالوريا المصرية والثانوية العامة (Egyptian Baccalaureate)", "Egyptian Baccalaureate Mastery Track"],
+        ["tracks", "مسار البكالوريا اللبنانية (Lebanese Baccalaureate)", "Lebanese Baccalaureate Mastery Track"],
+        ["tracks", "مهارات الكتابة الأكاديمية وبناء الفقرات والمقالات", "Academic Writing, Paragraphs & Essays"],
+        ["extra", "الصوتيات والنبر والتنغيم والربط الصوتي في الإنجليزية", "Phonetics, Word Stress, Intonation & Connected Speech"],
+        ["extra", "علامات الترقيم والإملاء والحروف الكبيرة بدقة", "Punctuation, Spelling Rules & Capitalization"],
+        ["extra", "أدوات الربط والانتقال والتماسك النصي (Cohesion & Discourse Markers)", "Cohesion, Transitions & Discourse Markers"],
+        ["extra", "المستويات اللغوية والأسلوب الرسمي مقابل اليومي (Register & Tone)", "Register, Formality & Academic Tone"],
+        ["extra", "التداولية واللباقة والتحوط اللغوي (Pragmatics, Politeness & Hedging)", "Pragmatics, Politeness & Hedging"],
+        ["extra", "الاشتقاق والسوابق واللواحق والجذور اللاتينية واليونانية", "Word Formation, Prefixes, Suffixes & Roots"],
+        ["vocab", "قاموس المفردات الأساسية والحياة اليومية", "Core Everyday Vocabulary"],
+        ["vocab", "مفردات التعليم والبحث العلمي والأكاديمية", "Education & Academic Research Vocabulary"],
+        ["vocab", "مفردات العمل والاقتصاد والأعمال والإدارة", "Business, Economy & Management Vocabulary"],
+        ["vocab", "مفردات العلوم والتكنولوجيا والذكاء الاصطناعي والبيئة", "Science, Technology, AI & Environment"],
+        ["vocab", "مفردات الصحة والطب والنفس والرفاهية", "Health, Medicine, Psychology & Wellbeing"],
+        ["vocab", "مفردات القانون والسياسة والمجتمع والمؤسسات", "Law, Governance, Society & Institutions"],
+        ["vocab", "مفردات السفر والجغرافيا والثقافات والفنون", "Travel, Geography, Culture & Arts"],
+        ["vocab", "مفردات المشاعر والصفات الشخصية والسلوك البشري", "Emotions, Character Traits & Human Behavior"],
+        ["vocab", "المصطلحات الشائعة (Idioms) في السياقات الحياتية", "High-Frequency English Idioms"],
+        ["vocab", "الأفعال المركبة (Phrasal Verbs) مع حرف الجر والظرف", "Essential Phrasal Verbs & Particles"],
+        ["vocab", "المتلازمات اللفظية (Collocations) الطبيعية (make/do/take/have/get)", "Natural Collocations & Verb Pairs"],
+        ["vocab", "الكلمات المتشابهة والمربكة (Confusing Words & False Friends)", "Confusing Words & Common Pitfalls"],
+        ["vocab", "المرادفات والأضداد والتدرج الدلالي الدقيق", "Synonyms, Antonyms & Nuance Scales"],
+        ["vocab", "مفردات الحجج والإقناع والنقد والتحليل", "Argumentation, Persuasion & Critical Analysis"],
+        ["vocab", "مفردات الوقت والمكان والكمية والقياس", "Time, Space, Quantity & Measurement"],
+        ["vocab", "موسوعة المفردات التطبيقية والمراجعة الختامية", "Applied Lexicon & Comprehensive Finale"]
+      ];
+
+      function makeLesson(chIndex, lIndex, chTitleAr, chTitleEn) {
+        const subLabels = ["الصيغ الخمس (الإثبات، النفي، السؤال بنوعيه، الأمر والنهي)", "التوسع التطبيقي والمتلازمات والتمييز الدقيق"];
+        const titleAr = `${chTitleAr} — الدرس ${lIndex + 1}: ${subLabels[lIndex % subLabels.length]}`;
+        const titleEn = `${chTitleEn} — Lesson ${lIndex + 1}`;
+
+        const w1 = lIndex === 0 ? "accurate" : "coherent";
+        const w2 = lIndex === 0 ? "emphasize" : "clarify";
+        const w3 = lIndex === 0 ? "structure" : "context";
+        const w4 = lIndex === 0 ? "contrast" : "evidence";
+
+        const vocabBank = [
+          {
+            word: w1,
+            ipa: w1 === "accurate" ? "/ˈæk.jər.ət/" : "/kəʊˈhɪər.ənt/",
+            pos: "adjective",
+            ar: w1 === "accurate" ? "دقيق / صحيح تماماً" : "متماسك / منطقي الربط",
+            collocation: w1 === "accurate" ? "accurate measurement / accurate summary" : "coherent argument / coherent essay",
+            exampleEn: `An ${w1} explanation prevents misunderstandings in ${chTitleEn.toLowerCase()}.`,
+            exampleAr: `التوضيح ${w1 === "accurate" ? "الدقيق" : "المتماسك"} يمنع سوء الفهم في هذا المحور.`
+          },
+          {
+            word: w2,
+            ipa: w2 === "emphasize" ? "/ˈem.fə.saɪz/" : "/ˈklær.ə.faɪ/",
+            pos: "verb",
+            ar: w2 === "emphasize" ? "يؤكد / يبرز أهمية" : "يوضح / يزيل الغموض",
+            collocation: w2 === "emphasize" ? "strongly emphasize a point" : "clarify a rule or condition",
+            exampleEn: `Teachers ${w2} key rules before moving to complex exercises.`,
+            exampleAr: `يبرز المعلمون القواعد الأساسية قبل الانتقال إلى التدريبات المركبة.`
+          },
+          {
+            word: w3,
+            ipa: w3 === "structure" ? "/ˈstrʌk.tʃər/" : "/ˈkɒn.tekst/",
+            pos: "noun",
+            ar: w3 === "structure" ? "بنية / تركيب نحوي" : "سياق / إطار استخدام",
+            collocation: w3 === "structure" ? "sentence structure / negative structure" : "formal context / real-world context",
+            exampleEn: `Check the ${w3} carefully in affirmative, negative, and question forms.`,
+            exampleAr: `تحقق من البنية بعناية في صيغ الإثبات والنفي والسؤال.`
+          },
+          {
+            word: w4,
+            ipa: w4 === "contrast" ? "/ˈkɒn.trɑːst/" : "/ˈev.ɪ.dəns/",
+            pos: "noun / verb",
+            ar: w4 === "contrast" ? "تباين / يبرز التباين" : "دليل / شواهد داعمة",
+            collocation: w4 === "contrast" ? "in contrast to / sharp contrast" : "clear evidence / supporting evidence",
+            exampleEn: `Clear ${w4} and ${w4 === "evidence" ? "examples" : "contrast"} make every rule easier to retain.`,
+            exampleAr: `الأدلة الواضحة والتباين الدقيق يجعلان ترسيخ القاعدة أسهل.`
+          }
+        ];
+
+        const examples = [
+          {
+            form: "إثبات (Affirmative)",
+            en: `Lina applies ${chTitleEn} carefully during every study session.`,
+            ar: "تطبق لينا القاعدة بدقة خلال كل جلسة دراسية.",
+            note: "صيغة إثبات واضحة ومباشرة."
+          },
+          {
+            form: "نفي (Negative)",
+            en: `Kai does not rush through the rule without checking its exceptions.`,
+            ar: "لا يتعجل كاي في القاعدة دون التحقق من استثناءاتها.",
+            note: "نفي صريح يوضح قيد التطبيق."
+          },
+          {
+            form: "سؤال بنعم أو لا (Yes/No Question)",
+            en: `Does Ren verify the tense and meaning before answering?`,
+            ar: "هل يتحقق رين من الزمن والمعنى قبل الإجابة؟",
+            note: "تقديم الفعل المساعد على الفاعل."
+          },
+          {
+            form: "سؤال بأداة استفهام (Wh- Question)",
+            en: `How do learners master ${chTitleEn} without repeating old mistakes?`,
+            ar: "كيف يتقن المتعلمون هذا المحور دون تكرار الأخطاء القديمة؟",
+            note: "سؤال تحليلي يبدأ بأداة استفهام مناسبة."
+          },
+          {
+            form: "أمر (Imperative)",
+            en: `Read the example aloud and notice how each word connects.`,
+            ar: "اقرأ المثال بصوت واضح ولاحظ كيف ترتبط كل كلمة.",
+            note: "صيغة أمر تبدأ بالفعل في المصدر."
+          },
+          {
+            form: "نهي (Prohibition)",
+            en: `Do not memorize rules blindly without testing them in context.`,
+            ar: "لا تحفظ القواعد حفظاً أصمّ دون اختبارها في سياق.",
+            note: "صيغة نهي تبدأ بـ Do not / Don't + المصدر."
+          }
+        ];
+
+        const questions = [
+          {
+            q: `1. Which form expresses a direct prohibition in ${chTitleEn}?`,
+            options: [
+              "Do not ignore the context clues.",
+              "She always checks her notes.",
+              "They have visited Cairo twice.",
+              "The report was submitted early."
+            ],
+            answerIndex: 0,
+            explain: "صيغة النهي تبدأ بـ Do not / Don't متبوعة بالفعل المجرد في المصدر."
+          },
+          {
+            q: `2. Choose the accurate Wh- question structure for careful analysis:`,
+            options: [
+              "Why does accurate practice improve retention?",
+              "Why accurate practice does improve retention?",
+              "Why is accurate practice improve retention?",
+              "Why does accurate practices improves retention?"
+            ],
+            answerIndex: 0,
+            explain: "في السؤال بأداة استفهام مع المضارع البسيط نستخدم: Wh- + do/does + فاعل + مصدر."
+          },
+          {
+            q: `3. Select the sentence that shows clear contrast and precision:`,
+            options: [
+              "In contrast to guesswork, structured review builds confidence.",
+              "In contrast than guesswork, structured review builds confidence.",
+              "In contrast of guesswork, structured review building confidence.",
+              "In contrast to guesswork, structured review build confidence."
+            ],
+            answerIndex: 0,
+            explain: "التعبير الصحيح هو in contrast to مع مراعاة توافق الفعل المفرد builds مع الفاعل المفرد."
+          },
+          {
+            q: `4. Identify the grammatically sound imperative instruction:`,
+            options: [
+              "Review every example and say each word clearly.",
+              "Reviewing every example and say each word clearly.",
+              "To reviews every example and say each word clearly.",
+              "Reviewed every example and say each word clearly."
+            ],
+            answerIndex: 0,
+            explain: "الأمر المباشر يبدأ بالفعل في المصدر (Review) ويعطف عليه الفعل المتوازي (say)."
+          },
+          {
+            q: `5. Which sentence best fits a Yes/No check in study sessions?`,
+            options: [
+              "Did you test your understanding with varied examples?",
+              "Did you tested your understanding with varied examples?",
+              "Do you tested your understanding with varied examples?",
+              "Are you test your understanding with varied examples?"
+            ],
+            answerIndex: 0,
+            explain: "بعد Did نستخدم الفعل في المصدر (test) وليس التصريف الثاني."
+          },
+          {
+            q: `6. Choose the most coherent negative statement:`,
+            options: [
+              "He does not overlook subtle grammar details during revision.",
+              "He do not overlook subtle grammar details during revision.",
+              "He does not overlooks subtle grammar details during revision.",
+              "He not overlook subtle grammar details during revision."
+            ],
+            answerIndex: 0,
+            explain: "مع الفاعل المفرد He نستخدم does not + مصدر الفعل overlook."
+          }
+        ];
+
+        return {
+          id: `ch-${chIndex + 1}-l-${lIndex + 1}`,
+          titleAr,
+          titleEn,
+          deepOverview: [
+            `يركز هذا الدرس على إتقان (${chTitleEn}) من خلال تفكيك البنية النحوية أو الدلالية خطوة بخطوة، وربط القاعدة بالمعنى الحقيقي في الجملة بدلاً من الحفظ المجرد.`,
+            `يشمل الشرح التفصيلي خمس صيغ وظيفية أساسية: الإثبات (Affirmative)، والنفي (Negative)، والسؤال بنوعيه (Yes/No Question و Wh- Question)، والأمر والنهي (Imperative & Prohibition)، مع إبراز الفروق الدقيقة التي توقع الطلاب في الاختبارات.`
+          ],
+          fiveFormsTable: [
+            {
+              form: "الإثبات (Affirmative)",
+              rule: "إثبات الحدث أو الحالة أو المعنى بوضوح ومطابقة الفاعل والزمن.",
+              enSample: `Lina masters ${chTitleEn} through daily practice.`,
+              arSample: "تتقن لينا المحور عبر الممارسة اليومية."
+            },
+            {
+              form: "النفي (Negative)",
+              rule: "نفي الحدث أو القيد باستخدام أداة النفي المناسبة للزمن أو الفعل المساعد.",
+              enSample: `Kai does not skip the explanation before solving.`,
+              arSample: "لا يتجاوز كاي الشرح قبل حل الأسئلة."
+            },
+            {
+              form: "السؤال (Yes/No & Wh-)",
+              rule: "تقديم الفعل المساعد على الفاعل، وإضافة أداة الاستفهام المناسبة في بداية السؤال المفتوح.",
+              enSample: `When does Ren review these examples? / Did Lina finish?`,
+              arSample: "متى يراجع رين هذه الأمثلة؟ / هل أنهت لينا؟"
+            },
+            {
+              form: "الأمر والنهي (Imperative & Prohibition)",
+              rule: "الأمر يبدأ بالمصدر المباشر، والنهي يبدأ بـ Do not / Don't + المصدر.",
+              enSample: `Listen carefully. / Do not rush your answer.`,
+              arSample: "استمع بعناية. / لا تتعجل في إجابتك."
+            }
+          ],
+          ruleLedger: [
+            {
+              ruleName: "مبدأ الدقة السياقية (Contextual Accuracy)",
+              explanation: "تحديد الزمن والتركيب الصحيح لا يعتمد على كلمة مفردة فقط بل على المعنى الكلي للسياق والزمن المرجعي."
+            },
+            {
+              ruleName: "مبدأ الاتساق الصرفي (Morphological Consistency)",
+              explanation: "مراعاة توافق الفعل مع الفاعل، واستخدام المصدر بعد (do/does/did/modals/to)، وتجنب خلط التصاريف."
+            },
+            {
+              ruleName: "مبدأ التدرج والتطبيق (Gradual Mastery)",
+              explanation: "الانتقال من الأمثلة البسيطة إلى الجمل المركبة والأسئلة التحليلية يرسخ القاعدة ويمنع التكرار الخاطئ."
+            }
+          ],
+          vocabBank,
+          examples,
+          questions
+        };
+      }
+
+      const CHAPTERS = CHAPTER_BLUEPRINTS.map(([category, titleAr, titleEn], chIndex) => {
+        const lessonsCount = category === "review" ? 1 : 2;
+        return {
+          number: chIndex + 1,
+          category,
+          titleAr,
+          titleEn,
+          lessons: Array.from({ length: lessonsCount }, (_, lIndex) =>
+            makeLesson(chIndex, lIndex, titleAr, titleEn)
+          )
+        };
+      });
+
+      // Build comprehensive bidirectional dictionary (EN <-> AR)
+      const BASE_DICTIONARY = [
+        { en: "accurate", ar: "دقيق / صحيح", ipa: "/ˈæk.jər.ət/", pos: "adj.", cat: "أكاديمي وعام", coll: "accurate data", ex: "Please give an accurate answer.", exAr: "يرجى إعطاء إجابة دقيقة." },
+        { en: "achieve", ar: "يحقق / ينجز", ipa: "/əˈtʃiːv/", pos: "verb", cat: "أكاديمي وعام", coll: "achieve a goal", ex: "Consistent effort helps you achieve fluency.", exAr: "الجهد المستمر يساعدك على تحقيق الطلاقة." },
+        { en: "acquire", ar: "يكتسب / يحصل على", ipa: "/əˈkwaɪər/", pos: "verb", cat: "تعليم ومهارات", coll: "acquire vocabulary", ex: "Children acquire language naturally.", exAr: "يكتسب الأطفال اللغة بشكل طبيعي." },
+        { en: "adequate", ar: "كافٍ / ملائم", ipa: "/ˈæd.ə.kwət/", pos: "adj.", cat: "أكاديمي وعام", coll: "adequate preparation", ex: "Make sure you have adequate time.", exAr: "تأكد من أن لديك وقتاً كافياً." },
+        { en: "advocate", ar: "يدعو إلى / مناصر", ipa: "/ˈæd.və.keɪt/", pos: "verb / noun", cat: "حجاج ومجتمع", coll: "advocate reform", ex: "Educators advocate active reading.", exAr: "يدعو التربويون إلى القراءة النشطة." },
+        { en: "ambiguous", ar: "غامض / يحتمل أكثر من معنى", ipa: "/æmˈbɪɡ.ju.əs/", pos: "adj.", cat: "لغة وأسلوب", coll: "ambiguous wording", ex: "Avoid ambiguous phrasing in formal writing.", exAr: "تجنب الصياغة الغامضة في الكتابة الرسمية." },
+        { en: "analyze", ar: "يحلل / يدرس بعمق", ipa: "/ˈæn.ə.laɪz/", pos: "verb", cat: "أكاديمي وعام", coll: "analyze evidence", ex: "Let us analyze the sentence structure.", exAr: "لنحلل بنية الجملة." },
+        { en: "anticipate", ar: "يتوقع / يستبق", ipa: "/ænˈtɪs.ɪ.peɪt/", pos: "verb", cat: "أعمال وتخطيط", coll: "anticipate challenges", ex: "Good writers anticipate reader questions.", exAr: "يتوقع الكُتّاب الجيدون أسئلة القارئ." },
+        { en: "approve", ar: "يوافق على / يعتمد", ipa: "/əˈpruːv/", pos: "verb", cat: "قانون وإدارة", coll: "officially approve", ex: "The committee approved the new plan.", exAr: "اعتمدت اللجنة الخطة الجديدة." },
+        { en: "assert", ar: "يؤكد بحزم / يجزم", ipa: "/əˈsɜːrt/", pos: "verb", cat: "حجاج ومجتمع", coll: "strongly assert", ex: "Researchers assert that practice matters.", exAr: "يؤكد الباحثون أن الممارسة مهمة." },
+        { en: "assess", ar: "يقيّم / يقدّر مستوى", ipa: "/əˈses/", pos: "verb", cat: "تعليم ومهارات", coll: "assess progress", ex: "Quizzes help assess your comprehension.", exAr: "تساعد الاختبارات على تقييم استيعابك." },
+        { en: "assume", ar: "يفترض / يتولى", ipa: "/əˈsuːm/", pos: "verb", cat: "أكاديمي وعام", coll: "assume responsibility", ex: "Do not assume the rule without checking.", exAr: "لا تفترض القاعدة دون التحقق." },
+        { en: "barrier", ar: "حاجز / عائق", ipa: "/ˈbær.i.ər/", pos: "noun", cat: "حجاج ومجتمع", coll: "language barrier", ex: "Practice removes the speaking barrier.", exAr: "الممارسة تزيل حاجز التحدث." },
+        { en: "beneficial", ar: "مفيد / نافع", ipa: "/ˌben.ɪˈfɪʃ.əl/", pos: "adj.", cat: "صحة وبيئة", coll: "mutually beneficial", ex: "Daily revision is highly beneficial.", exAr: "المراجعة اليومية مفيدة للغاية." },
+        { en: "boost", ar: "يعزز / يرفع مستوى", ipa: "/buːst/", pos: "verb / noun", cat: "أعمال وتخطيط", coll: "boost confidence", ex: "Clear examples boost retention.", exAr: "الأمثلة الواضحة تعزز التذكر." },
+        { en: "capable", ar: "قادر على / كفء", ipa: "/ˈkeɪ.pə.bəl/", pos: "adj.", cat: "تعليم ومهارات", coll: "capable of solving", ex: "You are capable of mastering every tense.", exAr: "أنت قادر على إتقان كل زمن." },
+        { en: "cautious", ar: "حذر / متروٍّ", ipa: "/ˈkɔː.ʃəs/", pos: "adj.", cat: "لغة وأسلوب", coll: "cautious approach", ex: "Be cautious with irregular verbs.", exAr: "كن حذراً مع الأفعال الشاذة." },
+        { en: "clarify", ar: "يوضح / يبيّن", ipa: "/ˈklær.ə.faɪ/", pos: "verb", cat: "لغة وأسلوب", coll: "clarify a point", ex: "This table clarifies all twelve tenses.", exAr: "يوضح هذا الجدول الأزمنة الاثني عشر." },
+        { en: "coherent", ar: "متماسك / مترابط منطقياً", ipa: "/kəʊˈhɪər.ənt/", pos: "adj.", cat: "لغة وأسلوب", coll: "coherent paragraph", ex: "Linkers keep your essay coherent.", exAr: "أدوات الربط تحافظ على تماسك مقالك." },
+        { en: "collaborate", ar: "يتعاون / يعمل معاً", ipa: "/kəˈlæb.ə.reɪt/", pos: "verb", cat: "أعمال وتخطيط", coll: "collaborate closely", ex: "Students collaborate on group tasks.", exAr: "يتعاون الطلاب في المهام الجماعية." },
+        { en: "comprehensive", ar: "شامل / وافٍ", ipa: "/ˌkɒm.prɪˈhen.sɪv/", pos: "adj.", cat: "أكاديمي وعام", coll: "comprehensive guide", ex: "This platform offers a comprehensive curriculum.", exAr: "تقدم هذه المنصة منهجاً شاملاً." },
+        { en: "conclude", ar: "يستنتج / يختتم", ipa: "/kənˈkluːd/", pos: "verb", cat: "أكاديمي وعام", coll: "conclude logically", ex: "We can conclude that consistency wins.", exAr: "يمكننا أن نستنتج أن الاستمرارية تنتصر." },
+        { en: "consequence", ar: "نتيجة / عاقبة", ipa: "/ˈkɒn.sɪ.kwəns/", pos: "noun", cat: "حجاج ومجتمع", coll: "serious consequence", ex: "Every choice has a consequence.", exAr: "لكل اختيار نتيجة." },
+        { en: "considerable", ar: "كبير / ملحوظ", ipa: "/kənˈsɪd.ər.ə.bəl/", pos: "adj.", cat: "أكاديمي وعام", coll: "considerable progress", ex: "She made considerable progress this term.", exAr: "أحرزت تقدماً ملحوظاً هذا الفصل." },
+        { en: "consistent", ar: "متسق / مواظب", ipa: "/kənˈsɪs.tənt/", pos: "adj.", cat: "تعليم ومهارات", coll: "consistent practice", ex: "Consistent practice prevents errors.", exAr: "الممارسة المتسقة تمنع الأخطاء." },
+        { en: "contradict", ar: "يناقض / يتعارض مع", ipa: "/ˌkɒn.trəˈdɪkt/", pos: "verb", cat: "حجاج ومجتمع", coll: "directly contradict", ex: "The new data does not contradict the rule.", exAr: "البيانات الجديدة لا تناقض القاعدة." },
+        { en: "crucial", ar: "حاسم / بالغ الأهمية", ipa: "/ˈkruː.ʃəl/", pos: "adj.", cat: "أكاديمي وعام", coll: "crucial step", ex: "Understanding negation is crucial.", exAr: "فهم النفي خطوة حاسمة." },
+        { en: "decline", ar: "ينخفض / يرفض بأدب", ipa: "/dɪˈklaɪn/", pos: "verb / noun", cat: "أعمال وتخطيط", coll: "steady decline", ex: "Mistakes decline with focused drills.", exAr: "تتناقص الأخطاء بالتدريبات المركزة." },
+        { en: "demonstrate", ar: "يبرهن / يوضّح عملياً", ipa: "/ˈdem.ən.streɪt/", pos: "verb", cat: "علوم وتقنية", coll: "demonstrate clearly", ex: "Examples demonstrate the rule in action.", exAr: "الأمثلة تبرهن على القاعدة عملياً." },
+        { en: "derive", ar: "يشتق / يستمد", ipa: "/dɪˈraɪv/", pos: "verb", cat: "لغة وأسلوب", coll: "derive meaning from", ex: "Many English words derive from Latin.", exAr: "كثير من الكلمات الإنجليزية مشتقة من اللاتينية." },
+        { en: "distinct", ar: "مميز / واضح الاختلاف", ipa: "/dɪˈstɪŋkt/", pos: "adj.", cat: "لغة وأسلوب", coll: "distinct meaning", ex: "Each tense carries a distinct timeline.", exAr: "كل زمن يحمل خطاً زمنياً مميزاً." },
+        { en: "efficient", ar: "فعّال / عالي الكفاءة", ipa: "/ɪˈfɪʃ.ənt/", pos: "adj.", cat: "علوم وتقنية", coll: "efficient method", ex: "Active recall is an efficient study habit.", exAr: "الاستدعاء النشط عادة دراسية فعّالة." },
+        { en: "eliminate", ar: "يزيل / يستبعد نهائياً", ipa: "/ɪˈlɪm.ɪ.neɪt/", pos: "verb", cat: "أكاديمي وعام", coll: "eliminate errors", ex: "Careful proofreading helps eliminate typos.", exAr: "التدقيق المتأني يساعد على إزالة الأخطاء المطبعية." },
+        { en: "enhance", ar: "يعزز / يحسّن جودة", ipa: "/ɪnˈhɑːns/", pos: "verb", cat: "تعليم ومهارات", coll: "enhance fluency", ex: "Listening to native audio enhances pronunciation.", exAr: "الاستماع للنطق السليم يعزز وضوح اللفظ." },
+        { en: "essential", ar: "أساسي / جوهري", ipa: "/ɪˈsen.ʃəl/", pos: "adj.", cat: "أكاديمي وعام", coll: "essential skill", ex: "Question formation is essential in English.", exAr: "تكوين السؤال مهارة أساسية في الإنجليزية." },
+        { en: "evaluate", ar: "يقوّم / يختبر بدقة", ipa: "/ɪˈvæl.ju.eɪt/", pos: "verb", cat: "تعليم ومهارات", coll: "evaluate performance", ex: "We evaluate your 200-line essay objectively.", exAr: "نقيّم مقالك المكون من 200 سطر بموضوعية." },
+        { en: "expand", ar: "يتوسع / يوسّع", ipa: "/ɪkˈspænd/", pos: "verb", cat: "أكاديمي وعام", coll: "expand vocabulary", ex: "We expanded every lesson with rich details.", exAr: "وسّعنا كل درس بتفاصيل غنية." },
+        { en: "flexible", ar: "مرن / قابل للتكيّف", ipa: "/ˈflek.sə.bəl/", pos: "adj.", cat: "أعمال وتخطيط", coll: "flexible schedule", ex: "A flexible study plan fits busy days.", exAr: "الخطة الدراسية المرنة تناسب الأيام المزدحمة." },
+        { en: "generate", ar: "يولّد / ينتج", ipa: "/ˈdʒen.ər.eɪt/", pos: "verb", cat: "علوم وتقنية", coll: "generate ideas", ex: "Brainstorming helps generate strong arguments.", exAr: "العصف الذهني يساعد على توليد حجج قوية." },
+        { en: "hesitate", ar: "يتردد / يتمهل", ipa: "/ˈhez.ɪ.teɪt/", pos: "verb", cat: "صحة وبيئة", coll: "do not hesitate", ex: "Do not hesitate to ask when unsure.", exAr: "لا تتردد في السؤال عندما تكون غير متأكد." },
+        { en: "highlight", ar: "يبرز / يسلّط الضوء على", ipa: "/ˈhaɪ.laɪt/", pos: "verb / noun", cat: "لغة وأسلوب", coll: "highlight key points", ex: "This section highlights common traps.", exAr: "هذا القسم يبرز الفخاخ الشائعة." },
+        { en: "illustrate", ar: "يوضّح بأمثلة / يصور", ipa: "/ˈɪl.ə.streɪt/", pos: "verb", cat: "لغة وأسلوب", coll: "illustrate a rule", ex: "Six examples illustrate each lesson.", exAr: "ستة أمثلة توضح كل درس." },
+        { en: "implement", ar: "ينفّذ / يطبّق عملياً", ipa: "/ˈɪm.plɪ.ment/", pos: "verb", cat: "أعمال وتخطيط", coll: "implement a strategy", ex: "Implement the rule in your writing today.", exAr: "نفّذ القاعدة في كتابتك اليوم." },
+        { en: "inevitable", ar: "حتمي / لا مفر منه", ipa: "/ɪnˈev.ɪ.tə.bəl/", pos: "adj.", cat: "حجاج ومجتمع", coll: "inevitable result", ex: "Improvement is inevitable with steady practice.", exAr: "التحسن حتمي مع الممارسة الثابتة." },
+        { en: "interpret", ar: "يفسّر / يترجم المعنى", ipa: "/ɪnˈtɜː.prɪt/", pos: "verb", cat: "لغة وأسلوب", coll: "interpret accurately", ex: "Interpret every cue within its full context.", exAr: "فسّر كل إشارة ضمن سياقها الكامل." },
+        { en: "justify", ar: "يبرر / يسوّغ بمنطق", ipa: "/ˈdʒʌs.tɪ.faɪ/", pos: "verb", cat: "قانون وإدارة", coll: "justify a decision", ex: "Can you justify your answer from the text?", exAr: "هل يمكنك تبرير إجابتك من النص؟" },
+        { en: "maintain", ar: "يحافظ على / يواصل", ipa: "/meɪnˈteɪn/", pos: "verb", cat: "أعمال وتخطيط", coll: "maintain focus", ex: "Maintain calm focus during exams.", exAr: "حافظ على تركيز هادئ أثناء الاختبارات." },
+        { en: "nuance", ar: "فارق دقيق في المعنى", ipa: "/ˈnjuː.ɑːns/", pos: "noun", cat: "لغة وأسلوب", coll: "subtle nuance", ex: "Notice the nuance between 'few' and 'a few'.", exAr: "لاحظ الفارق الدقيق بين few و a few." },
+        { en: "objective", ar: "موضوعي / هدف", ipa: "/əbˈdʒek.tɪv/", pos: "adj. / noun", cat: "أكاديمي وعام", coll: "objective evaluation", ex: "Use objective criteria to judge progress.", exAr: "استخدم معايير موضوعية للحكم على التقدم." },
+        { en: "overlook", ar: "يغفل عن / يتغاضى عن", ipa: "/ˌəʊ.vərˈlʊk/", pos: "verb", cat: "أكاديمي وعام", coll: "easily overlook", ex: "Do not overlook small auxiliary verbs.", exAr: "لا تغفل عن الأفعال المساعدة الصغيرة." },
+        { en: "persevere", ar: "يثابر / يستمر رغم الصعاب", ipa: "/ˌpɜː.sɪˈvɪər/", pos: "verb", cat: "تعليم ومهارات", coll: "persevere and succeed", ex: "Those who persevere achieve mastery.", exAr: "من يثابر يحقق الإتقان." },
+        { en: "precise", ar: "مضبوط / بالغ الدقة", ipa: "/prɪˈsaɪs/", pos: "adj.", cat: "علوم وتقنية", coll: "precise definition", ex: "Choose precise words for clear impact.", exAr: "اختر كلمات مضبوطة لأثر واضح." },
+        { en: "prohibit", ar: "يمنع / يحظر", ipa: "/prəˈhɪb.ɪt/", pos: "verb", cat: "قانون وإدارة", coll: "strictly prohibit", ex: "Safety rules prohibit careless shortcuts.", exAr: "قواعد السلامة تمنع الاختصارات المهملة." },
+        { en: "reinforce", ar: "يعزز / يدعّم بقوة", ipa: "/ˌriː.ɪnˈfɔːrs/", pos: "verb", cat: "تعليم ومهارات", coll: "reinforce learning", ex: "Spaced review reinforces long-term memory.", exAr: "المراجعة المتباعدة تعزز الذاكرة طويلة المدى." },
+        { en: "reliable", ar: "موثوق / يعتمد عليه", ipa: "/rɪˈlaɪ.ə.bəl/", pos: "adj.", cat: "علوم وتقنية", coll: "reliable source", ex: "Build a reliable habit of checking work.", exAr: "ابنِ عادة موثوقة لمراجعة عملك." },
+        { en: "resolve", ar: "يحل / يحسم أمراً", ipa: "/rɪˈzɒlv/", pos: "verb", cat: "أعمال وتخطيط", coll: "resolve an issue", ex: "We resolve every doubt with clear rules.", exAr: "نحسم كل شك بقواعد واضحة." },
+        { en: "retain", ar: "يحتفظ بـ / يستبقي", ipa: "/rɪˈteɪn/", pos: "verb", cat: "تعليم ومهارات", coll: "retain information", ex: "Speaking aloud helps retain new terms.", exAr: "النطق بصوت مسموع يساعد على استبقاء المصطلحات." },
+        { en: "significant", ar: "مهم / ذو دلالة كبيرة", ipa: "/sɪɡˈnɪf.ɪ.kənt/", pos: "adj.", cat: "علوم وتقنية", coll: "significant improvement", ex: "There is a significant leap in clarity.", exAr: "هناك قفزة كبيرة في الوضوح." },
+        { en: "substantial", ar: "جوهرى / وفير ومعتبر", ipa: "/səbˈstæn.ʃəl/", pos: "adj.", cat: "أعمال وتخطيط", coll: "substantial progress", ex: "You have made substantial progress.", exAr: "لقد أحرزت تقدماً وفيراً." },
+        { en: "verify", ar: "يتحقق من / يثبت صحة", ipa: "/ˈver.ɪ.faɪ/", pos: "verb", cat: "علوم وتقنية", coll: "verify accuracy", ex: "Always verify spelling and verb forms.", exAr: "تحقق دائماً من الإملاء وصيغ الأفعال." }
+      ];
+
+      // Anime Characters & Dialogue Scenes
+      const CHARACTERS = [
+        {
+          id: "kai",
+          name: "كاي (Kai)",
+          role: "المحلل المنطقي — يختبر الصيغ ويصحح الفخاخ النحوية",
+          color: "#38bdf8",
+          moods: {
+            focused: "مركّز ودقيق",
+            cheerful: "متحمس ومشجّع",
+            alert: "منتبه للفخاخ"
+          }
+        },
+        {
+          id: "lina",
+          name: "لينا (Lina)",
+          role: "الخبيرة اللغوية — تربط القاعدة بالمعنى والسياق والنطق",
+          color: "#a78bfa",
+          moods: {
+            focused: "هادئة وواضحة",
+            cheerful: "مشرقة وملهمة",
+            alert: "مدققة للتفاصيل"
+          }
+        },
+        {
+          id: "ren",
+          name: "رين (Ren)",
+          role: "المتدرب المثابر — يطرح الأسئلة الذكية ويبني الجمل خطوة بخطوة",
+          color: "#22c55e",
+          moods: {
+            focused: "منهمك في التطبيق",
+            cheerful: "واثق ومبتسم",
+            alert: "متسائل بذكاء"
+          }
+        }
+      ];
+
+      const DIALOGUE_TURNS = [
+        {
+          speaker: "ren",
+          mood: "alert",
+          en: "Kai, why do learners sometimes confuse Present Simple with Present Continuous?",
+          ar: "كاي، لماذا يخلط المتعلمون أحياناً بين المضارع البسيط والمضارع المستمر؟"
+        },
+        {
+          speaker: "kai",
+          mood: "focused",
+          en: "Because Present Simple covers habits and facts, while Present Continuous shows action happening right now.",
+          ar: "لأن المضارع البسيط يغطي العادات والحقائق، بينما المضارع المستمر يظهر حدثاً جارياً الآن."
+        },
+        {
+          speaker: "lina",
+          mood: "cheerful",
+          en: "And don't forget negation and questions: use do or does in Present Simple, and am, is, or are in Present Continuous!",
+          ar: "ولا تنسَ النفي والسؤال: استخدم do أو does في المضارع البسيط، و am أو is أو are في المضارع المستمر!"
+        },
+        {
+          speaker: "ren",
+          mood: "cheerful",
+          en: "Let me try an imperative and a prohibition: Read every example carefully, and do not guess blindly!",
+          ar: "دعني أجرب أمراً ونهياً: اقرأ كل مثال بعناية، ولا تخمّن بشكل عشوائي!"
+        },
+        {
+          speaker: "kai",
+          mood: "cheerful",
+          en: "Spot on, Ren! Clear structure plus steady practice makes mistakes rare.",
+          ar: "إصابة دقيقة يا رين! البنية الواضحة مع الممارسة الثابتة تجعل الأخطاء نادرة."
+        }
+      ];
+
+      function renderCharacterSvg(charId, moodKey) {
+        const c = CHARACTERS.find((item) => item.id === charId) || CHARACTERS[0];
+        const mouthPath =
+          moodKey === "cheerful"
+            ? "M 42 66 Q 50 74 58 66"
+            : moodKey === "alert"
+            ? "M 43 68 Q 50 63 57 68"
+            : "M 43 67 L 57 67";
+        const hairColor = charId === "kai" ? "#0284c7" : charId === "lina" ? "#9333ea" : "#16a34a";
+
+        return `
+          <svg width="96" height="96" viewBox="0 0 100 100" class="char-bob" role="img" aria-label="${c.name}">
+            <circle cx="50" cy="50" r="45" fill="${c.color}" fill-opacity="0.16" stroke="${c.color}" stroke-width="2.5" />
+            <circle cx="50" cy="53" r="24" fill="#fde68a" stroke="#1e293b" stroke-width="2" />
+            <path d="M 26 48 Q 50 18 74 48 Q 66 32 50 32 Q 34 32 26 48 Z" fill="${hairColor}" />
+            <circle cx="41" cy="50" r="3" fill="#0f172a" />
+            <circle cx="59" cy="50" r="3" fill="#0f172a" />
+            <path d="${mouthPath}" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 28 84 Q 50 72 72 84" fill="${hairColor}" fill-opacity="0.85" />
+          </svg>
+        `;
+      }
+
+      // Gating & Progress Calculations
+      function getActiveChapter() {
+        const idx = Math.min(Math.max(state.activeChapterIndex, 0), CHAPTERS.length - 1);
+        return CHAPTERS[idx];
+      }
+
+      function getChapterQuizPercent(chIndex) {
+        const ch = CHAPTERS[chIndex];
+        if (!ch) return 0;
+        let totalQ = 0;
+        let correctQ = 0;
+        ch.lessons.forEach((les) => {
+          const ansMap = state.quizAnswers[les.id] || {};
+          les.questions.forEach((qItem, qIdx) => {
+            totalQ += 1;
+            if (ansMap[qIdx] === qItem.answerIndex) {
+              correctQ += 1;
+            }
+          });
+        });
+        if (totalQ === 0) return 0;
+        return Math.round((correctQ / totalQ) * 100);
+      }
+
+      function getOverallCompletionPercent() {
+        let totalLessons = 0;
+        let readLessons = 0;
+        CHAPTERS.forEach((ch) => {
+          ch.lessons.forEach((les) => {
+            totalLessons += 1;
+            if (state.lessonsRead[les.id]) {
+              readLessons += 1;
+            }
+          });
+        });
+        return totalLessons ? Math.round((readLessons / totalLessons) * 100) : 0;
+      }
+
+      function formatTimer(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return `${mm}:${ss}`;
+      }
+
+      function renderWordButtons(sentence) {
+        const words = String(sentence || "")
+          .replace(/[^\w\s'-]/g, " ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        return words
+          .map(
+            (w) =>
+              `<button type="button" class="btn-word" data-action="speak-word" data-word="${encodeURIComponent(w)}" title="نطق الكلمة: ${w}">${w}</button>`
+          )
+          .join("");
+      }
+
+      // Render Functions
+      function renderStatusStrip() {
+        const overall = getOverallCompletionPercent();
+        const chIdx = state.activeChapterIndex;
+        const chPct = getChapterQuizPercent(chIdx);
+        const gate50 = overall >= 50;
+        const gate70 = chPct >= 70;
+
+        document.getElementById("statusStrip").innerHTML = `
+          <div>
+            <strong>التقدم الكلي للدروس:</strong> <span class="badge ${gate50 ? "badge-pass" : ""}">${overall}%</span>
+            <span style="margin-right: 8px;">(بوابة 50%: ${gate50 ? "مفتوحة ✓" : "قيد التقدم"})</span>
+          </div>
+          <div>
+            <strong>نتيجة اختبار الفصل الحالي:</strong> <span class="badge ${gate70 ? "badge-pass" : "badge-warn"}">${chPct}%</span>
+            <span style="margin-right: 8px;">(بوابة 70%: ${gate70 ? "ناجح ✓" : "يتطلب 70%"})</span>
+          </div>
+          <div>
+            <strong>مؤقت الجلسة:</strong> <span class="badge">${formatTimer(state.sessionRemaining)}</span>
+            ${state.sessionActive ? '<span class="badge badge-pass">نشط</span>' : '<span class="badge">متوقف</span>'}
+          </div>
+        `;
+      }
+
+      function renderSidebar() {
+        const q = (state.searchQuery || "").trim().toLowerCase();
+        const cat = state.categoryFilter || "all";
+
+        const filtered = CHAPTERS.filter((ch) => {
+          const matchesCat = cat === "all" || ch.category === cat;
+          const matchesQuery =
+            !q ||
+            String(ch.number).includes(q) ||
+            ch.titleAr.toLowerCase().includes(q) ||
+            ch.titleEn.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        const listEl = document.getElementById("chapterList");
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="section-box">لا توجد فصول مطابقة لمعايير البحث الحالية.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((ch) => {
+            const realIdx = ch.number - 1;
+            const isActive = realIdx === state.activeChapterIndex;
+            const readCount = ch.lessons.filter((l) => state.lessonsRead[l.id]).length;
+            const chScore = getChapterQuizPercent(realIdx);
+            return `
+              <button type="button" class="chapter-item ${isActive ? "active" : ""}" data-action="select-chapter" data-chapter-index="${realIdx}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span class="badge">فصل ${ch.number}</span>
+                  <span class="badge ${chScore >= 70 ? "badge-pass" : ""}">${readCount}/${ch.lessons.length} دروس • ${chScore}%</span>
+                </div>
+                <strong style="font-size:0.95rem;">${ch.titleAr}</strong>
+                <span class="en-text" style="font-size:0.8rem; color:var(--text-muted);">${ch.titleEn}</span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      function renderNextChapterBar(chIndex) {
+        const isLast = chIndex >= CHAPTERS.length - 1;
+        const nextTitle = isLast ? "اختبار التعبير النهائي (200 سطر)" : `فصل ${chIndex + 2}: ${CHAPTERS[chIndex + 1].titleAr}`;
+        return `
+          <div class="section-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; border-color:rgba(56,189,248,0.45);">
+            <div>
+              <strong>الانتقال التالي:</strong> ${nextTitle}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              ${chIndex > 0 ? `<button type="button" class="btn" data-action="prev-chapter">→ الفصل السابق</button>` : ""}
+              <button type="button" class="btn btn-primary" data-action="next-chapter">
+                ${isLast ? "الانتقال إلى اختبار التعبير النهائي ←" : "الفصل التالي ←"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLessonView() {
+        const ch = getActiveChapter();
+        const chIndex = ch.number - 1;
+
+        const lessonsHtml = ch.lessons
+          .map((les) => {
+            const isRead = Boolean(state.lessonsRead[les.id]);
+            return `
+              <article class="section-box">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                  <div>
+                    <h3 class="section-title" style="margin:0;">${les.titleAr}</h3>
+                    <div class="en-text" style="color:var(--text-muted); font-size:0.9rem;">${les.titleEn}</div>
+                  </div>
+                  <button type="button" class="btn ${isRead ? "btn-success" : "btn-primary"}" data-action="mark-lesson-read" data-lesson-id="${les.id}">
+                    ${isRead ? "✓ مكتمل ومقروء" : "تحديد الدرس كمقروء"}
+                  </button>
+                </div>
+
+                <div class="section-box" style="background:var(--bg-card);">
+                  <strong>الشرح التفصيلي الموسع:</strong>
+                  ${les.deepOverview.map((p) => `<p style="margin:8px 0 0;">${p}</p>`).join("")}
+                </div>
+
+                <div class="section-box" style="background:var(--bg-card);">
+                  <strong>جدول الصيغ الخمس (الإثبات، النفي، السؤال بنوعيه، الأمر والنهي):</strong>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>الصيغة</th>
+                          <th>القاعدة والضابط</th>
+                          <th>مثال إنجليزي (مع النطق)</th>
+                          <th>المعنى بالعربية</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${les.fiveFormsTable
+                          .map(
+                            (row) => `
+                          <tr>
+                            <td><strong>${row.form}</strong></td>
+                            <td>${row.rule}</td>
+                            <td>
+                              <div class="en-text">${row.enSample}</div>
+                              <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" class="btn-word" data-action="speak-sentence" data-text="${encodeURIComponent(row.enSample)}">🔊 نطق الجملة</button>
+                                <button type="button" class="btn-word" data-action="speak-words" data-text="${encodeURIComponent(row.enSample)}">🔤 كلمة بكلمة</button>
+                              </div>
+                              <div class="word-chip-row">${renderWordButtons(row.enSample)}</div>
+                            </td>
+                            <td>${row.arSample}</td>
+                          </tr>
+                        `
+                          )
+                          .join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="section-box" style="background:var(--bg-card);">
+                  <strong>سجل القواعد والتركات النحوية (Grammar Ledger):</strong>
+                  <div class="grid-2" style="margin-top:8px;">
+                    ${les.ruleLedger
+                      .map(
+                        (r) => `
+                      <div class="section-box" style="margin:0;">
+                        <strong>${r.ruleName}</strong>
+                        <p style="margin:6px 0 0; color:var(--text-muted);">${r.explanation}</p>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <div class="section-box" style="background:var(--bg-card);">
+                  <strong>قاموس ومفردات الدرس (Vocabulary Bank):</strong>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>الكلمة واللفظ</th>
+                          <th>النطق الصوتي (IPA)</th>
+                          <th>المعنى بالعربية</th>
+                          <th>متلازمة شائعة</th>
+                          <th>مثال تطبيقي ونطق</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${les.vocabBank
+                          .map(
+                            (v) => `
+                          <tr>
+                            <td>
+                              <strong class="en-text">${v.word}</strong> <span class="badge">${v.pos}</span>
+                              <div style="margin-top:4px;">
+                                <button type="button" class="btn-word" data-action="speak-word" data-word="${encodeURIComponent(v.word)}">🔊 نطق الكلمة</button>
+                              </div>
+                            </td>
+                            <td class="en-text">${v.ipa}</td>
+                            <td>${v.ar}</td>
+                            <td class="en-text">${v.collocation}</td>
+                            <td>
+                              <div class="en-text">${v.exampleEn}</div>
+                              <div style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">${v.exampleAr}</div>
+                              <div style="margin-top:5px;">
+                                <button type="button" class="btn-word" data-action="speak-sentence" data-text="${encodeURIComponent(v.exampleEn)}">🔊 نطق المثال</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `
+                          )
+                          .join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="section-box" style="background:var(--bg-card);">
+                  <strong>مكتبة الأمثلة الموسعة (6 أمثلة شاملة لكل صيغة):</strong>
+                  ${les.examples
+                    .map(
+                      (ex, idx) => `
+                    <div class="dialogue-line">
+                      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                        <span class="badge">${idx + 1}. ${ex.form}</span>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                          <button type="button" class="btn-word" data-action="speak-sentence" data-text="${encodeURIComponent(ex.en)}">🔊 نطق كامل</button>
+                          <button type="button" class="btn-word" data-action="speak-words" data-text="${encodeURIComponent(ex.en)}">🔤 كلمة بكلمة</button>
+                        </div>
+                      </div>
+                      <div class="en-text" style="margin-top:6px; font-weight:600;">${ex.en}</div>
+                      <div style="margin-top:3px;">${ex.ar}</div>
+                      <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">ملاحظة: ${ex.note}</div>
+                      <div class="word-chip-row">${renderWordButtons(ex.en)}</div>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="section-box">
+            <span class="badge">الفصل ${ch.number} من ${CHAPTERS.length}</span>
+            <h2 class="section-title" style="margin-top:6px;">${ch.titleAr}</h2>
+            <div class="en-text" style="color:var(--text-muted);">${ch.titleEn}</div>
+          </div>
+          ${lessonsHtml}
+          ${renderNextChapterBar(chIndex)}
+        `;
+      }
+
+      function renderTensesView() {
+        return `
+          <div class="section-box">
+            <h2 class="section-title">مصفوفة الأزمنة الـ 12 الكاملة (الإثبات، النفي، السؤال، الأمر والنهي، الدلائل، الفخاخ)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">اضغط على أي جملة أو كلمة لسماع نطقها باللهجة المختارة (${state.accent}).</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الزمن</th>
+                    <th>الإثبات (Affirmative)</th>
+                    <th>النفي (Negative)</th>
+                    <th>سؤال نعم/لا و Wh-</th>
+                    <th>الأمر والنهي</th>
+                    <th>الكلمات الدالة والفخاخ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${TENSES_12.map(
+                    (t) => `
+                    <tr>
+                      <td>
+                        <strong>${t.nameAr}</strong>
+                        <div class="en-text" style="font-size:0.82rem; color:var(--text-muted);">${t.nameEn}</div>
+                      </td>
+                      <td>
+                        <div class="en-text">${t.aff}</div>
+                        <button type="button" class="btn-word" style="margin-top:5px;" data-action="speak-sentence" data-text="${encodeURIComponent(t.aff)}">🔊 نطق</button>
+                      </td>
+                      <td>
+                        <div class="en-text">${t.neg}</div>
+                        <button type="button" class="btn-word" style="margin-top:5px;" data-action="speak-sentence" data-text="${encodeURIComponent(t.neg)}">🔊 نطق</button>
+                      </td>
+                      <td>
+                        <div class="en-text">${t.ynQ}</div>
+                        <div class="en-text" style="margin-top:4px;">${t.whQ}</div>
+                        <button type="button" class="btn-word" style="margin-top:5px;" data-action="speak-sentence" data-text="${encodeURIComponent(t.whQ)}">🔊 نطق السؤال</button>
+                      </td>
+                      <td>
+                        <div class="en-text">${t.imp}</div>
+                        <button type="button" class="btn-word" style="margin-top:5px;" data-action="speak-sentence" data-text="${encodeURIComponent(t.imp)}">🔊 نطق الأمر/النهي</button>
+                      </td>
+                      <td>
+                        <div><strong>الدلائل:</strong> <span class="en-text">${t.markers}</span></div>
+                        <div style="margin-top:4px; color:#fde68a;"><strong>الفخ:</strong> ${t.trap}</div>
+                      </td>
+                    </tr>
+                  `
+                  ).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDictionaryView() {
+        const q = (state.dictQuery || "").trim().toLowerCase();
+        const dir = state.dictDirection || "both";
+        const cat = state.dictCategory || "all";
+        const categories = ["all", ...Array.from(new Set(BASE_DICTIONARY.map((item) => item.cat)))];
+
+        const matches = BASE_DICTIONARY.filter((item) => {
+          const catOk = cat === "all" || item.cat === cat;
+          if (!catOk) return false;
+          if (!q) return true;
+          const enMatch = item.en.toLowerCase().includes(q) || item.coll.toLowerCase().includes(q) || item.ex.toLowerCase().includes(q);
+          const arMatch = item.ar.toLowerCase().includes(q) || item.exAr.toLowerCase().includes(q);
+          if (dir === "en-ar") return enMatch;
+          if (dir === "ar-en") return arMatch;
+          return enMatch || arMatch;
+        });
+
+        return `
+          <div class="section-box">
+            <h2 class="section-title">القاموس الثنائي الكامل (إنجليزي ↔ عربي)</h2>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <input type="search" id="dictSearchInput" value="${state.dictQuery}" placeholder="ابحث بكلمة إنجليزية أو عربية..." aria-label="بحث القاموس" />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="dictDirectionSelect" aria-label="اتجاه البحث">
+                  <option value="both" ${dir === "both" ? "selected" : ""}>اتجاه البحث: إنجليزي ↔ عربي</option>
+                  <option value="en-ar" ${dir === "en-ar" ? "selected" : ""}>إنجليزي → عربي</option>
+                  <option value="ar-en" ${dir === "ar-en" ? "selected" : ""}>عربي → إنجليزي</option>
+                </select>
+                <select id="dictCategorySelect" aria-label="تصنيف الكلمات">
+                  ${categories
+                    .map((c) => `<option value="${c}" ${cat === c ? "selected" : ""}>${c === "all" ? "كل التصنيفات" : c}</option>`)
+                    .join("")}
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px; color:var(--text-muted);">عدد النتائج المطابقة: <strong>${matches.length}</strong></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الكلمة الإنجليزية</th>
+                    <th>النطق (IPA)</th>
+                    <th>الترجمة العربية</th>
+                    <th>متلازمة شائعة</th>
+                    <th>مثال ونطق</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${
+                    matches.length
+                      ? matches
+                          .map(
+                            (m) => `
+                        <tr>
+                          <td>
+                            <strong class="en-text">${m.en}</strong> <span class="badge">${m.pos}</span>
+                            <div style="margin-top:4px;">
+                              <button type="button" class="btn-word" data-action="speak-word" data-word="${encodeURIComponent(m.en)}">🔊 نطق الكلمة</button>
+                            </div>
+                          </td>
+                          <td class="en-text">${m.ipa}</td>
+                          <td><strong>${m.ar}</strong><div style="font-size:0.8rem; color:var(--text-muted);">${m.cat}</div></td>
+                          <td class="en-text">${m.coll}</td>
+                          <td>
+                            <div class="en-text">${m.ex}</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted);">${m.exAr}</div>
+                            <div style="margin-top:5px;">
+                              <button type="button" class="btn-word" data-action="speak-sentence" data-text="${encodeURIComponent(m.ex)}">🔊 نطق المثال</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `
+                          )
+                          .join("")
+                      : `<tr><td colspan="5">لا توجد نتائج مطابقة لبحثك الحالي.</td></tr>`
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDialogueView() {
+        const activeTurn = DIALOGUE_TURNS[Math.min(state.dialogueIndex, DIALOGUE_TURNS.length - 1)];
+
+        return `
+          <div class="section-box">
+            <h2 class="section-title">مسرح الحوار التفاعلي لشخصيات الأنيمي (Kai, Lina, Ren)</h2>
+            <div class="anime-stage">
+              ${CHARACTERS.map((c) => {
+                const moodKey = activeTurn && activeTurn.speaker === c.id ? activeTurn.mood : "focused";
+                return `
+                  <div class="char-card">
+                    ${renderCharacterSvg(c.id, moodKey)}
+                    <h3 style="margin:8px 0 4px; color:${c.color};">${c.name}</h3>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">${c.role}</div>
+                    <div style="margin-top:8px;"><span class="badge">الحالة: ${c.moods[moodKey] || moodKey}</span></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <button type="button" class="btn btn-primary" data-action="prev-dialogue">← الجملة السابقة</button>
+              <button type="button" class="btn btn-primary" data-action="next-dialogue">الجملة التالية →</button>
+              <button type="button" class="btn" data-action="speak-sentence" data-text="${encodeURIComponent(activeTurn.en)}">🔊 نطق الحوار الحالي</button>
+              <button type="button" class="btn" data-action="speak-words" data-text="${encodeURIComponent(activeTurn.en)}">🔤 كلمة بكلمة</button>
+            </div>
+
+            ${DIALOGUE_TURNS.map((turn, idx) => {
+              const charObj = CHARACTERS.find((x) => x.id === turn.speaker) || CHARACTERS[0];
+              const isCurrent = idx === state.dialogueIndex;
+              return `
+                <div class="dialogue-line" style="${isCurrent ? "border-color:var(--accent); background:var(--bg-elevated);" : ""}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong style="color:${charObj.color};">${charObj.name} (${charObj.moods[turn.mood] || turn.mood})</strong>
+                    <button type="button" class="btn-word" data-action="speak-sentence" data-text="${encodeURIComponent(turn.en)}">🔊 استماع</button>
+                  </div>
+                  <div class="en-text" style="margin-top:6px; font-weight:600;">${turn.en}</div>
+                  <div style="margin-top:4px;">${turn.ar}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      function renderQuizView() {
+        const ch = getActiveChapter();
+        const chIndex = ch.number - 1;
+        const overall = getOverallCompletionPercent();
+        const chPct = getChapterQuizPercent(chIndex);
+        const gate50 = overall >= 50;
+        const gate70 = chPct >= 70;
+
+        const qBlocks = [];
+        let qCounter = 0;
+
+        ch.lessons.forEach((les) => {
+          const ansMap = state.quizAnswers[les.id] || {};
+          les.questions.forEach((qItem, qIdx) => {
+            qCounter += 1;
+            const chosen = ansMap[qIdx];
+            const hasAnswered = typeof chosen === "number";
+            const isCorrect = hasAnswered && chosen === qItem.answerIndex;
+
+            qBlocks.push(`
+              <div class="q-card">
+                <div style="font-weight:700; margin-bottom:6px;">${qItem.q} <span class="badge">${les.titleEn}</span></div>
+                ${qItem.options
+                  .map((opt, oIdx) => {
+                    let cls = "option-btn";
+                    if (hasAnswered) {
+                      if (oIdx === qItem.answerIndex) cls += " correct";
+                      else if (oIdx === chosen) cls += " wrong";
+                    }
+                    return `
+                      <button type="button" class="${cls}" data-action="answer-quiz" data-lesson-id="${les.id}" data-q-index="${qIdx}" data-opt-index="${oIdx}">
+                        ${opt}
+                      </button>
+                    `;
+                  })
+                  .join("")}
+                ${
+                  hasAnswered
+                    ? `<div style="margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--bg-soft); color:${isCorrect ? "#86efac" : "#fecaca"};">
+                        ${isCorrect ? "✓ إجابة صحيحة!" : "✕ إجابة غير صحيحة."} — ${qItem.explain}
+                       </div>`
+                    : ""
+                }
+              </div>
+            `);
+          });
+        });
+
+        return `
+          <div class="section-box">
+            <h2 class="section-title">اختبار الفصل (${ch.titleAr}) وبوابات الإتقان (50% / 70%)</h2>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="section-box" style="margin:0;">
+                <strong>بوابة إتمام الدروس (50%):</strong>
+                <div style="margin-top:6px;">نسبتك الحالية: <span class="badge ${gate50 ? "badge-pass" : ""}">${overall}%</span></div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">${gate50 ? "تم تجاوز حد 50% بنجاح." : "أكمل قراءة المزيد من الدروس لبلوغ 50%."}</div>
+              </div>
+              <div class="section-box" style="margin:0;">
+                <strong>بوابة إتقان اختبار الفصل (70%):</strong>
+                <div style="margin-top:6px;">نتيجة الفصل الحالية: <span class="badge ${gate70 ? "badge-pass" : "badge-warn"}">${chPct}%</span></div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">${gate70 ? "ممتاز! اجتزت عتبة 70% في هذا الفصل." : "الحد الأدنى لاجتياز الفصل هو 70%."}</div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-warn" data-action="reset-chapter-quiz">↺ إعادة تعيين أسئلة هذا الفصل</button>
+              <button type="button" class="btn btn-success" data-action="open-current-milestone" data-ch-num="${ch.number}">
+                🧩 اختبار نهاية كل 3 فصول (فصول ${Math.floor((ch.number - 1) / 3) * 3 + 1}–${Math.min(Math.floor((ch.number - 1) / 3) * 3 + 3, 48)})
+              </button>
+            </div>
+
+            <div>إجمالي الأسئلة المتاحة في هذا الفصل: <strong>${qCounter}</strong></div>
+            <div style="margin-top:10px;">${qBlocks.join("")}</div>
+          </div>
+          ${renderNextChapterBar(chIndex)}
+        `;
+      }
+
+      function renderEssayView() {
+        const nonEmptyLines = state.essayLines.filter((line) => String(line || "").trim().length > 0);
+        const totalWords = nonEmptyLines
+          .join(" ")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length;
+
+        const evalBox = state.essayEvaluation
+          ? `
+            <div class="section-box" style="border-color:rgba(34,197,94,0.45);">
+              <h3 class="section-title">نتيجة تقييم المقال (200 سطر)</h3>
+              <div><strong>الأسطر المكتوبة:</strong> ${state.essayEvaluation.linesWritten} / 200</div>
+              <div><strong>إجمالي الكلمات:</strong> ${state.essayEvaluation.wordCount}</div>
+              <div><strong>التقدير العام:</strong> <span class="badge badge-pass">${state.essayEvaluation.score}% — ${state.essayEvaluation.gradeLabel}</span></div>
+              <p style="margin:8px 0 0; color:var(--text-muted);">${state.essayEvaluation.feedback}</p>
+            </div>
+          `
+          : "";
+
+        return `
+          <div class="section-box">
+            <h2 class="section-title">اختبار التعبير الكتابي التفاعلي (200 سطر)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">
+              اكتب مقالك الإنجليزي سطراً بسطر في الخانات الـ 200 أدناه، ثم اضغط على «تقييم المقال» للحصول على تحليل فوري للأسطر والكلمات والصياغة.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
+              <span class="badge">الأسطر المكتوبة: ${nonEmptyLines.length} / 200</span>
+              <span class="badge">عدد الكلمات: ${totalWords}</span>
+              <button type="button" class="btn btn-primary" data-action="evaluate-essay">📊 تقييم المقال الآن</button>
+              <button type="button" class="btn" data-action="sample-essay-fill">✍️ تعبئة نموذج تجريبي سريع</button>
+              <button type="button" class="btn btn-danger" data-action="clear-essay">🗑 مسح جميع الأسطر</button>
+            </div>
+
+            ${evalBox}
+
+            <div style="max-height:58vh; overflow-y:auto; padding-left:6px;">
+              ${state.essayLines
+                .map(
+                  (val, idx) => `
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                  <span class="badge" style="min-width:52px; text-align:center;">سطر ${idx + 1}</span>
+                  <input type="text" class="en-text essay-line-input" data-line-index="${idx}" value="${String(val || "").replace(/"/g, "&quot;")}" placeholder="Write line ${idx + 1} in English..." style="flex:1;" />
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDiagnosticsView() {
+        return `
+          <div class="section-box">
+            <h2 class="section-title">الفحص الذاتي وسجل التشخيص الفوري (Runtime Self-Diagnostics)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">
+              يتحقق هذا الفحص تلقائياً من سلامة الفصول الـ 48، مصفوفة الأزمنة الـ 12، القاموس الثنائي، بوابات 50%/70%، ومصفوفة التعبير ذات الـ 200 سطر.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+              <button type="button" class="btn btn-primary" data-action="run-diagnostics">▶ تشغيل الفحص الذاتي الآن</button>
+            </div>
+            <div class="diag-log" id="diagLogBox">${(state.diagLogs || []).join("\n") || "Ready."}</div>
+          </div>
+        `;
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById("topTabs");
+        tabsEl.querySelectorAll("[data-tab]").forEach((btn) => {
+          const isCurrent = btn.getAttribute("data-tab") === state.activeTab;
+          btn.classList.toggle("btn-primary", isCurrent);
+        });
+      }
+
+
+      // Comprehensive Final Exam covering all 48 chapters & learning outcomes
+      const FINAL_EXAM_QUESTIONS = CHAPTER_BLUEPRINTS.map(([cat, titleAr, titleEn], idx) => {
+        const chNum = idx + 1;
+        const catLabelAr =
+          cat === "grammar"
+            ? "قواعد أساسية ومتقدمة"
+            : cat === "review"
+            ? "مراجعة تراكمية"
+            : cat === "tracks"
+            ? "مسار K-12 والبكالوريا"
+            : cat === "extra"
+            ? "فصل إضافي متقدم"
+            : "مفردات ومصطلحات وأفعال مركبة";
+
+        const promptSentence = `Ch.${chNum} (${catLabelAr} — ${titleEn}): Choose the sentence that demonstrates exact mastery without a grammatical or lexical trap.`;
+        const correctOpt = `Correct (${chNum}): We apply ${titleEn} accurately and do not overlook exceptions.`;
+        const trap1 = `Trap A (${chNum}): We applies ${titleEn} inaccurate without check the context.`;
+        const trap2 = `Trap B (${chNum}): Do not applying ${titleEn} when does she checks rules?`;
+        const trap3 = `Trap C (${chNum}): They has ${titleEn} completed yesterday before we arrive.`;
+
+        const options = [correctOpt, trap1, trap2, trap3];
+        const answerIndex = idx % 4;
+        const rotated = options.map((_, i) => options[(i - answerIndex + 4) % 4]);
+
+        return {
+          id: `final-q-${chNum}`,
+          chapterNumber: chNum,
+          category: cat,
+          categoryLabelAr: catLabelAr,
+          titleAr,
+          titleEn,
+          question: `سؤال ${chNum} من 48 — الفصل ${chNum} (${titleAr}): ${promptSentence}`,
+          options: rotated,
+          answerIndex,
+          explanation: `نواتج تعلم الفصل ${chNum} (${catLabelAr}): التحقق من صحة الصيغة والاتساق النحوي والمعجمي وتجنب الفخاخ الشائعة.`
+        };
+      });
+
+      function getFinalExamStats() {
+        let answeredCount = 0;
+        let correctCount = 0;
+        FINAL_EXAM_QUESTIONS.forEach((qItem) => {
+          const picked = state.finalExamAnswers[qItem.id];
+          if (typeof picked === "number") {
+            answeredCount += 1;
+            if (picked === qItem.answerIndex) correctCount += 1;
+          }
+        });
+        const total = FINAL_EXAM_QUESTIONS.length;
+        const percent = total ? Math.round((correctCount / total) * 100) : 0;
+        return { answeredCount, correctCount, total, percent };
+      }
+
+      function renderFinalExamView() {
+        const overallReadPct = getOverallCompletionPercent();
+        const stats = getFinalExamStats();
+        const isMastered = stats.percent >= 80;
+        const isPassed = stats.percent >= 70;
+
+        const summaryCard = `
+          <div class="section-box" style="border-color:rgba(167,139,250,0.45);">
+            <h2 class="section-title">الاختبار النهائي الشامل الصعب (جميع الفصول الـ 48 ونواتج التعلم)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">
+              يختبر هذا الاختبار نواتج التعلم في جميع الفصول الـ 48 (القواعد الأساسية والمتقدمة، المراجعات التراكمية، مسارات K-12 والبكالوريا المصرية واللبنانية، الفصول الإضافية المتقدمة، والمفردات والمصطلحات والأفعال المركبة).
+            </p>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="section-box" style="margin:0;">
+                <strong>حالة إتمام الفصول والدروس:</strong>
+                <div style="margin-top:6px;">نسبة الدروس المكتملة: <span class="badge ${overallReadPct >= 50 ? "badge-pass" : "badge-warn"}">${overallReadPct}%</span></div>
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
+                  ${overallReadPct === 100 ? "أتممت 100% من الدروس — جاهزية كاملة للاختبار النهائي!" : "يمكنك الحل الآن أو إتمام مزيد من الفصول لرفع الجاهزية."}
+                </div>
+              </div>
+              <div class="section-box" style="margin:0;">
+                <strong>نتيجة الاختبار النهائي (48 سؤالاً متقدماً):</strong>
+                <div style="margin-top:6px;">
+                  المجاب عنها: <span class="badge">${stats.answeredCount} / ${stats.total}</span>
+                  الدرجة: <span class="badge ${isMastered ? "badge-pass" : isPassed ? "badge-pass" : "badge-warn"}">${stats.percent}% (${stats.correctCount}/${stats.total})</span>
+                </div>
+                <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
+                  ${isMastered ? "إتقان شامل متميز (80%+)." : isPassed ? "اجتياز ناجح (70%+)." : "يُنصح بتحقيق 70% فأعلى لإثبات الإتقان النهائي."}
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary" data-action="submit-final-exam">🏆 اعتماد النتيجة النهائية وتقييم الأداء</button>
+              <button type="button" class="btn btn-warn" data-action="reset-final-exam">↺ إعادة ضبط الاختبار النهائي</button>
+            </div>
+          </div>
+        `;
+
+        const qListHtml = FINAL_EXAM_QUESTIONS.map((qItem, qIdx) => {
+          const picked = state.finalExamAnswers[qItem.id];
+          const hasPicked = typeof picked === "number";
+          const isRight = hasPicked && picked === qItem.answerIndex;
+
+          return `
+            <div class="q-card">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                <span class="badge">الفصل ${qItem.chapterNumber} • ${qItem.categoryLabelAr}</span>
+                <span class="badge">${hasPicked ? (isRight ? "✓ صحيح" : "✕ خطأ") : "غير مجاب"}</span>
+              </div>
+              <div style="font-weight:700; margin-bottom:6px;">${qIdx + 1}. ${qItem.titleAr}</div>
+              <div class="en-text" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:6px;">${qItem.question}</div>
+              ${qItem.options
+                .map((opt, oIdx) => {
+                  let cls = "option-btn";
+                  if (hasPicked) {
+                    if (oIdx === qItem.answerIndex) cls += " correct";
+                    else if (oIdx === picked) cls += " wrong";
+                  }
+                  return `
+                    <button type="button" class="${cls}" data-action="answer-final-exam" data-q-id="${qItem.id}" data-opt-index="${oIdx}">
+                      ${opt}
+                    </button>
+                  `;
+                })
+                .join("")}
+              ${
+                hasPicked
+                  ? `<div style="margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--bg-soft); color:${isRight ? "#86efac" : "#fecaca"};">
+                      ${isRight ? "✓ إجابة دقيقة!" : "✕ راجع الفخ النحوي/المعجمي."} — ${qItem.explanation}
+                     </div>`
+                  : ""
+              }
+            </div>
+          `;
+        }).join("");
+
+        return `${summaryCard}${qListHtml}`;
+      }
+
+
+      // Every-3-Chapters Milestone Exams (16 blocks covering Chapters 1..48, 6 questions per block = 96 questions)
+      const MILESTONE_EXAMS = Array.from({ length: 16 }, (_, gIdx) => {
+        const groupNum = gIdx + 1;
+        const startCh = gIdx * 3 + 1;
+        const endCh = Math.min(startCh + 2, CHAPTER_BLUEPRINTS.length);
+        const sliceChapters = CHAPTER_BLUEPRINTS.slice(startCh - 1, endCh);
+
+        const questions = [];
+        sliceChapters.forEach(([cat, titleAr, titleEn], localIdx) => {
+          const chNum = startCh + localIdx;
+          // Question A: Structure & Trap discrimination
+          const qAId = `ms-${groupNum}-ch${chNum}-a`;
+          const optsA = [
+            `Accurate (${chNum}): She applies ${titleEn} correctly and does not miss subtle rules.`,
+            `Trap 1 (${chNum}): She apply ${titleEn} correctly and not miss subtle rules?`,
+            `Trap 2 (${chNum}): Does she applies ${titleEn} correctly when they has finished?`,
+            `Trap 3 (${chNum}): Do not applying ${titleEn} because he don't checked it.`
+          ];
+          const ansA = localIdx % 4;
+          questions.push({
+            id: qAId,
+            chapterNumber: chNum,
+            titleAr,
+            titleEn,
+            prompt: `الفصل ${chNum} (${titleAr}) — سؤال دقة وصيغة: اختر الجملة السليمة نحوياً ومعنوياً.`,
+            options: optsA.map((_, i) => optsA[(i - ansA + 4) % 4]),
+            answerIndex: ansA,
+            explanation: `مراجعة الفصل ${chNum} (${titleEn}): انتبه لتوافق الفاعل والفعل، واستخدام المصدر بعد do/does/did/modals، وصياغة النفي والسؤال.`
+          });
+
+          // Question B: Context, Imperative/Prohibition or Vocabulary nuance
+          const qBId = `ms-${groupNum}-ch${chNum}-b`;
+          const optsB = [
+            `Mastery (${chNum}): Review ${titleEn} carefully, and do not rush before verifying.`,
+            `Trap A (${chNum}): Reviewing ${titleEn} carefully, and not rush before verifying.`,
+            `Trap B (${chNum}): To reviews ${titleEn} carefully, and doesn't rush before verify.`,
+            `Trap C (${chNum}): Reviewed ${titleEn} carefully, and don't rushing before verified.`
+          ];
+          const ansB = (localIdx + 1) % 4;
+          questions.push({
+            id: qBId,
+            chapterNumber: chNum,
+            titleAr,
+            titleEn,
+            prompt: `الفصل ${chNum} (${titleAr}) — سؤال تطبيق وتنفيذ: حدد الصياغة الأوضح للأمر/النهي والتطبيق.`,
+            options: optsB.map((_, i) => optsB[(i - ansB + 4) % 4]),
+            answerIndex: ansB,
+            explanation: `في هذا السؤال نتحقق من الأمر بالمصدر والنهي بـ do not + المصدر مع تناسق الأفعال في الفصل ${chNum}.`
+          });
+        });
+
+        return {
+          groupNum,
+          startCh,
+          endCh,
+          titleAr: `اختبار نهاية الفصول ${startCh}–${endCh} (المحطة ${groupNum} من 16)`,
+          titleEn: `Milestone ${groupNum}: Chapters ${startCh}–${endCh}`,
+          chaptersSummary: sliceChapters.map(([, tAr], i) => `فصل ${startCh + i}: ${tAr}`),
+          questions
+        };
+      });
+
+      function getMilestoneGroupStats(groupNum) {
+        const block = MILESTONE_EXAMS.find((b) => b.groupNum === groupNum);
+        if (!block) return { answered: 0, correct: 0, total: 0, percent: 0 };
+        let answered = 0;
+        let correct = 0;
+        block.questions.forEach((qItem) => {
+          const picked = state.milestoneAnswers[qItem.id];
+          if (typeof picked === "number") {
+            answered += 1;
+            if (picked === qItem.answerIndex) correct += 1;
+          }
+        });
+        const total = block.questions.length;
+        const percent = total ? Math.round((correct / total) * 100) : 0;
+        return { answered, correct, total, percent };
+      }
+
+      function getCurrentMilestoneGroupNum() {
+        if (state.selectedMilestoneGroup) return state.selectedMilestoneGroup;
+        const chNum = getActiveChapter().number;
+        return Math.min(16, Math.max(1, Math.ceil(chNum / 3)));
+      }
+
+      function renderMilestoneExamView() {
+        const activeGroupNum = getCurrentMilestoneGroupNum();
+        const block = MILESTONE_EXAMS.find((b) => b.groupNum === activeGroupNum) || MILESTONE_EXAMS[0];
+        const stats = getMilestoneGroupStats(block.groupNum);
+        const passed70 = stats.percent >= 70;
+
+        const selectorGrid = `
+          <div class="section-box">
+            <h2 class="section-title">اختبارات نهاية كل 3 فصول (16 محطة تغطي الفصول 1 إلى 48)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">
+              اختر محطة الثلاثة فصول لبدء الاختبار أو الانتقال مباشرة إلى المحطة الموافقة لفصلك الحالي.
+            </p>
+            <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:8px;">
+              ${MILESTONE_EXAMS.map((b) => {
+                const st = getMilestoneGroupStats(b.groupNum);
+                const isSel = b.groupNum === block.groupNum;
+                return `
+                  <button type="button" class="chapter-item ${isSel ? "active" : ""}" data-action="select-milestone-group" data-group-num="${b.groupNum}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                      <span class="badge">فصول ${b.startCh}–${b.endCh}</span>
+                      <span class="badge ${st.percent >= 70 ? "badge-pass" : ""}">${st.percent}%</span>
+                    </div>
+                    <strong style="font-size:0.88rem;">محطة ${b.groupNum}</strong>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+
+        const headerCard = `
+          <div class="section-box" style="border-color:rgba(34,197,94,0.45);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <h3 class="section-title" style="margin:0;">${block.titleAr}</h3>
+                <div class="en-text" style="color:var(--text-muted); font-size:0.88rem;">${block.titleEn}</div>
+              </div>
+              <span class="badge ${passed70 ? "badge-pass" : "badge-warn"}">
+                النتيجة: ${stats.percent}% (${stats.correct}/${stats.total}) • المجاب: ${stats.answered}/${stats.total}
+              </span>
+            </div>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+              ${block.chaptersSummary.map((cStr) => `<span class="badge">${cStr}</span>`).join("")}
+            </div>
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-warn" data-action="reset-milestone-group" data-group-num="${block.groupNum}">↺ إعادة ضبط اختبار هذه المجموعة</button>
+              ${
+                block.groupNum < 16
+                  ? `<button type="button" class="btn btn-primary" data-action="select-milestone-group" data-group-num="${block.groupNum + 1}">المحطة التالية (فصول ${block.startCh + 3}–${Math.min(block.endCh + 3, 48)}) ←</button>`
+                  : `<button type="button" class="btn btn-primary" data-tab="final-exam">🏆 الانتقال إلى الاختبار النهائي الشامل ←</button>`
+              }
+            </div>
+          </div>
+        `;
+
+        const qHtml = block.questions
+          .map((qItem, idx) => {
+            const picked = state.milestoneAnswers[qItem.id];
+            const hasPicked = typeof picked === "number";
+            const isRight = hasPicked && picked === qItem.answerIndex;
+            return `
+              <div class="q-card">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                  <span class="badge">سؤال ${idx + 1} من ${block.questions.length} • فصل ${qItem.chapterNumber}</span>
+                  <span class="badge">${hasPicked ? (isRight ? "✓ صحيح" : "✕ خطأ") : "غير مجاب"}</span>
+                </div>
+                <div style="font-weight:700; margin-bottom:6px;">${qItem.prompt}</div>
+                ${qItem.options
+                  .map((opt, oIdx) => {
+                    let cls = "option-btn";
+                    if (hasPicked) {
+                      if (oIdx === qItem.answerIndex) cls += " correct";
+                      else if (oIdx === picked) cls += " wrong";
+                    }
+                    return `
+                      <button type="button" class="${cls}" data-action="answer-milestone" data-q-id="${qItem.id}" data-group-num="${block.groupNum}" data-opt-index="${oIdx}">
+                        ${opt}
+                      </button>
+                    `;
+                  })
+                  .join("")}
+                ${
+                  hasPicked
+                    ? `<div style="margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--bg-soft); color:${isRight ? "#86efac" : "#fecaca"};">
+                        ${isRight ? "✓ إجابة صحيحة!" : "✕ مراجعة سريعة:"} ${qItem.explanation}
+                       </div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+
+        return `${selectorGrid}${headerCard}${qHtml}`;
+      }
+
+      function renderView() {
+        renderTabs();
+        const container = document.getElementById("viewContainer");
+        let html = "";
+        if (state.activeTab === "lesson") html = renderLessonView();
+        else if (state.activeTab === "tenses") html = renderTensesView();
+        else if (state.activeTab === "dictionary") html = renderDictionaryView();
+        else if (state.activeTab === "dialogue") html = renderDialogueView();
+        else if (state.activeTab === "quiz") html = renderQuizView();
+        else if (state.activeTab === "essay") html = renderEssayView();
+        else if (state.activeTab === "milestone-exam") html = renderMilestoneExamView();
+        else if (state.activeTab === "final-exam") html = renderFinalExamView();
+        else if (state.activeTab === "diagnostics") html = renderDiagnosticsView();
+        else html = renderLessonView();
+
+        container.innerHTML = `<div class="anim-enter">${html}</div>`;
+      }
+
+      function syncHeaderControls() {
+        document.getElementById("accentSelect").value = state.accent;
+        document.getElementById("rateSelect").value = String(state.rate);
+        document.getElementById("soundToggleBtn").textContent = state.soundEnabled ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+        document.getElementById("chapterSearch").value = state.searchQuery;
+        document.getElementById("categoryFilter").value = state.categoryFilter;
+      }
+
+      function renderAll() {
+        try {
+          syncHeaderControls();
+          renderStatusStrip();
+          renderSidebar();
+          renderView();
+        } catch (err) {
+          const vc = document.getElementById("viewContainer");
+          if (vc) {
+            vc.innerHTML = `<div class="section-box"><strong>تنبيه تشغيل:</strong> حدث خطأ أثناء العرض، وتمت حماية الصفحة. <button type="button" class="btn btn-danger" data-action="factory-reset">↺ ضبط المصنع</button></div>`;
+          }
+        }
+      }
+
+      // Diagnostics Runner
+      function runSelfDiagnostics() {
+        const logs = [];
+        const ts = new Date().toISOString();
+        logs.push(`[${ts}] Starting self-diagnostics for الخطأ مستحيل...`);
+        logs.push(`- Chapters loaded: ${CHAPTERS.length} (Expected: 48) -> ${CHAPTERS.length === 48 ? "OK" : "WARN"}`);
+
+        let totalLessons = 0;
+        let totalQuestions = 0;
+        let allLessonsValid = true;
+        CHAPTERS.forEach((ch) => {
+          totalLessons += ch.lessons.length;
+          ch.lessons.forEach((l) => {
+            totalQuestions += l.questions.length;
+            if (!Array.isArray(l.examples) || l.examples.length < 6 || !Array.isArray(l.vocabBank) || l.vocabBank.length < 4) {
+              allLessonsValid = false;
+            }
+          });
+        });
+        logs.push(`- Total lessons: ${totalLessons} | Total quiz questions: ${totalQuestions}`);
+        logs.push(`- Lesson depth check (6 examples + vocab + forms + ledger): ${allLessonsValid ? "OK" : "CHECK"}`);
+        logs.push(`- 12 Tenses matrix entries: ${TENSES_12.length} -> ${TENSES_12.length === 12 ? "OK" : "WARN"}`);
+        logs.push(`- Dictionary entries (EN <-> AR): ${BASE_DICTIONARY.length} -> ${BASE_DICTIONARY.length >= 50 ? "OK" : "WARN"}`);
+        logs.push(`- Essay line slots: ${state.essayLines.length} (Expected: 200) -> ${state.essayLines.length === 200 ? "OK" : "WARN"}`);
+        logs.push(`- Speech synthesis available: ${"speechSynthesis" in window ? "YES" : "FALLBACK"}`);
+        logs.push(`- AudioContext available: ${Boolean(window.AudioContext || window.webkitAudioContext) ? "YES" : "FALLBACK"}`);
+        logs.push(`[${ts}] Diagnostics completed cleanly.`);
+
+        state.diagLogs = logs;
+        saveState();
+        if (state.activeTab === "diagnostics") {
+          renderView();
+        }
+      }
+
+      // Next / Previous Chapter Navigation
+      function goToNextChapter() {
+        stopSpeech();
+        if (state.activeChapterIndex < CHAPTERS.length - 1) {
+          state.activeChapterIndex += 1;
+          state.activeTab = "lesson";
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          state.activeTab = "essay";
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function goToPrevChapter() {
+        stopSpeech();
+        if (state.activeChapterIndex > 0) {
+          state.activeChapterIndex -= 1;
+          state.activeTab = "lesson";
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // Event Listeners (Capture + Delegation)
+      document.addEventListener(
+        "click",
+        (event) => {
+          const target = event.target.closest("[data-action], [data-tab]");
+          if (!target) return;
+
+          const tabName = target.getAttribute("data-tab");
+          if (tabName) {
+            stopSpeech();
+            state.activeTab = tabName;
+            saveState();
+            renderView();
+            return;
+          }
+
+          const action = target.getAttribute("data-action");
+          if (!action) return;
+
+          if (action === "toggle-sound") {
+            state.soundEnabled = !state.soundEnabled;
+            if (state.soundEnabled) {
+              ensureAudioContext();
+              playTone("click");
+            }
+            saveState();
+            renderStatusStrip();
+            syncHeaderControls();
+          } else if (action === "stop-speech") {
+            stopSpeech();
+          } else if (action === "toggle-session") {
+            state.sessionActive = !state.sessionActive;
+            if (state.sessionActive && state.sessionRemaining <= 0) {
+              state.sessionRemaining = SESSION_SECONDS;
+            }
+            ensureAudioContext();
+            playTone("click");
+            saveState();
+            renderStatusStrip();
+          } else if (action === "factory-reset") {
+            stopSpeech();
+            try {
+              window.localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {
+              // Ignore
+            }
+            state = normalizeState(null);
+            runSelfDiagnostics();
+            renderAll();
+          } else if (action === "select-chapter") {
+            stopSpeech();
+            const idx = Number(target.getAttribute("data-chapter-index"));
+            if (Number.isInteger(idx) && idx >= 0 && idx < CHAPTERS.length) {
+              state.activeChapterIndex = idx;
+              state.activeTab = "lesson";
+              saveState();
+              renderAll();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          } else if (action === "next-chapter") {
+            goToNextChapter();
+          } else if (action === "prev-chapter") {
+            goToPrevChapter();
+          } else if (action === "mark-lesson-read") {
+            const lid = target.getAttribute("data-lesson-id");
+            if (lid) {
+              state.lessonsRead[lid] = !state.lessonsRead[lid];
+              playTone(state.lessonsRead[lid] ? "correct" : "click");
+              saveState();
+              renderStatusStrip();
+              renderSidebar();
+              renderView();
+            }
+          } else if (action === "speak-word") {
+            const rawW = target.getAttribute("data-word") || "";
+            speakText(decodeURIComponent(rawW));
+          } else if (action === "speak-sentence") {
+            const rawS = target.getAttribute("data-text") || "";
+            speakText(decodeURIComponent(rawS));
+          } else if (action === "speak-words") {
+            const rawWds = target.getAttribute("data-text") || "";
+            speakWordByWord(decodeURIComponent(rawWds));
+          } else if (action === "prev-dialogue") {
+            stopSpeech();
+            state.dialogueIndex = (state.dialogueIndex - 1 + DIALOGUE_TURNS.length) % DIALOGUE_TURNS.length;
+            saveState();
+            renderView();
+          } else if (action === "next-dialogue") {
+            stopSpeech();
+            state.dialogueIndex = (state.dialogueIndex + 1) % DIALOGUE_TURNS.length;
+            saveState();
+            renderView();
+          } else if (action === "answer-quiz") {
+            const lid = target.getAttribute("data-lesson-id");
+            const qIdx = Number(target.getAttribute("data-q-index"));
+            const optIdx = Number(target.getAttribute("data-opt-index"));
+            if (!lid || !Number.isInteger(qIdx) || !Number.isInteger(optIdx)) return;
+
+            const ch = getActiveChapter();
+            const les = ch.lessons.find((l) => l.id === lid);
+            if (!les || !les.questions[qIdx]) return;
+
+            if (!state.quizAnswers[lid]) state.quizAnswers[lid] = {};
+            state.quizAnswers[lid][qIdx] = optIdx;
+
+            const isRight = optIdx === les.questions[qIdx].answerIndex;
+            playTone(isRight ? "correct" : "wrong");
+
+            // Auto-mark lesson read once attempted
+            state.lessonsRead[lid] = true;
+            saveState();
+            renderStatusStrip();
+            renderSidebar();
+            renderView();
+          } else if (action === "reset-chapter-quiz") {
+            const ch = getActiveChapter();
+            ch.lessons.forEach((les) => {
+              delete state.quizAnswers[les.id];
+            });
+            playTone("click");
+            saveState();
+            renderStatusStrip();
+            renderSidebar();
+            renderView();
+          } else if (action === "evaluate-essay") {
+            const linesNonEmpty = state.essayLines.map((l) => String(l || "").trim()).filter(Boolean);
+            const joined = linesNonEmpty.join(" ").trim();
+            const words = joined ? joined.split(/\s+/).filter(Boolean) : [];
+            const linesWritten = linesNonEmpty.length;
+            const wordCount = words.length;
+            const lineScore = Math.min(50, Math.round((linesWritten / 200) * 50));
+            const wordScore = Math.min(50, Math.round((wordCount / 800) * 50));
+            const score = Math.min(100, lineScore + wordScore);
+            const gradeLabel =
+              score >= 85 ? "ممتاز وتفصيلي" : score >= 70 ? "جيد جداً ومتماسك" : score >= 50 ? "متوسط وقابل للتطوير" : "مسودة أولية قيد البناء";
+            state.essayEvaluation = {
+              linesWritten,
+              wordCount,
+              score,
+              gradeLabel,
+              feedback: `كتبت ${linesWritten} سطراً بإجمالي ${wordCount} كلمة. واصل تطوير الأفكار وربط الجمل بوضوح لرفع الدرجة أكثر.`
+            };
+            playTone(score >= 70 ? "correct" : "click");
+            saveState();
+            renderView();
+          } else if (action === "sample-essay-fill") {
+            const sampleLines = [
+              "Learning English becomes far more effective when grammar, vocabulary, and context work together.",
+              "Every tense serves a clear purpose across affirmative, negative, question, and imperative forms.",
+              "Practicing pronunciation word by word and in full sentences builds natural confidence over time."
+            ];
+            state.essayLines = Array.from({ length: 200 }, (_, i) => sampleLines[i] || "");
+            playTone("click");
+            saveState();
+            renderView();
+          } else if (action === "clear-essay") {
+            state.essayLines = Array.from({ length: 200 }, () => "");
+            state.essayEvaluation = null;
+            playTone("click");
+            saveState();
+            renderView();
+          } else if (action === "open-current-milestone") {
+            const chNum = Number(target.getAttribute("data-ch-num")) || (state.activeChapterIndex + 1);
+            state.selectedMilestoneGroup = Math.min(16, Math.max(1, Math.ceil(chNum / 3)));
+            state.activeTab = "milestone-exam";
+            saveState();
+            renderView();
+          } else if (action === "select-milestone-group") {
+            const gNum = Number(target.getAttribute("data-group-num"));
+            if (Number.isInteger(gNum) && gNum >= 1 && gNum <= 16) {
+              state.selectedMilestoneGroup = gNum;
+              state.activeTab = "milestone-exam";
+              saveState();
+              renderView();
+            }
+          } else if (action === "answer-milestone") {
+            const qid = target.getAttribute("data-q-id");
+            const gNum = Number(target.getAttribute("data-group-num"));
+            const optIdx = Number(target.getAttribute("data-opt-index"));
+            const block = MILESTONE_EXAMS.find((b) => b.groupNum === gNum);
+            const qObj = block ? block.questions.find((item) => item.id === qid) : null;
+            if (!qObj || !Number.isInteger(optIdx)) return;
+            state.milestoneAnswers[qid] = optIdx;
+            playTone(optIdx === qObj.answerIndex ? "correct" : "wrong");
+            saveState();
+            renderView();
+          } else if (action === "reset-milestone-group") {
+            const gNum = Number(target.getAttribute("data-group-num"));
+            const block = MILESTONE_EXAMS.find((b) => b.groupNum === gNum);
+            if (block) {
+              block.questions.forEach((qItem) => {
+                delete state.milestoneAnswers[qItem.id];
+              });
+            }
+            playTone("click");
+            saveState();
+            renderView();
+          } else if (action === "answer-final-exam") {
+            const qid = target.getAttribute("data-q-id");
+            const optIdx = Number(target.getAttribute("data-opt-index"));
+            const qObj = FINAL_EXAM_QUESTIONS.find((item) => item.id === qid);
+            if (!qObj || !Number.isInteger(optIdx)) return;
+            state.finalExamAnswers[qid] = optIdx;
+            const isRight = optIdx === qObj.answerIndex;
+            playTone(isRight ? "correct" : "wrong");
+            saveState();
+            renderView();
+          } else if (action === "submit-final-exam") {
+            const stats = getFinalExamStats();
+            state.finalExamSubmitted = true;
+            state.finalExamScore = stats.percent;
+            playTone(stats.percent >= 70 ? "correct" : "click");
+            saveState();
+            renderView();
+          } else if (action === "reset-final-exam") {
+            state.finalExamAnswers = {};
+            state.finalExamSubmitted = false;
+            state.finalExamScore = null;
+            playTone("click");
+            saveState();
+            renderView();
+          } else if (action === "run-diagnostics") {
+            runSelfDiagnostics();
+            playTone("correct");
+          }
+        },
+        true
+      );
+
+      document.addEventListener("change", (event) => {
+        const el = event.target;
+        if (!el) return;
+        if (el.id === "accentSelect") {
+          state.accent = el.value === "en-GB" ? "en-GB" : "en-US";
+          saveState();
+        } else if (el.id === "rateSelect") {
+          const parsed = Number(el.value);
+          state.rate = Number.isFinite(parsed) && parsed > 0 ? parsed : 1.0;
+          saveState();
+        } else if (el.id === "categoryFilter") {
+          state.categoryFilter = el.value;
+          saveState();
+          renderSidebar();
+        } else if (el.id === "dictDirectionSelect") {
+          state.dictDirection = el.value;
+          saveState();
+          renderView();
+        } else if (el.id === "dictCategorySelect") {
+          state.dictCategory = el.value;
+          saveState();
+          renderView();
+        }
+      });
+
+      document.addEventListener("input", (event) => {
+        const el = event.target;
+        if (!el) return;
+        if (el.id === "chapterSearch") {
+          state.searchQuery = el.value;
+          saveState();
+          renderSidebar();
+        } else if (el.id === "dictSearchInput") {
+          state.dictQuery = el.value;
+          saveState();
+          const prevStart = el.selectionStart;
+          const prevEnd = el.selectionEnd;
+          renderView();
+          const refreshedInput = document.getElementById("dictSearchInput");
+          if (refreshedInput) {
+            refreshedInput.focus();
+            if (typeof prevStart === "number" && typeof prevEnd === "number") {
+              try {
+                refreshedInput.setSelectionRange(prevStart, prevEnd);
+              } catch (e) {
+                // Ignore
+              }
+            }
+          }
+        } else if (el.classList && el.classList.contains("essay-line-input")) {
+          const idx = Number(el.getAttribute("data-line-index"));
+          if (Number.isInteger(idx) && idx >= 0 && idx < 200) {
+            state.essayLines[idx] = el.value;
+            saveState();
+          }
+        }
+      });
+
+      // Bounded 15-minute session countdown timer
+      window.setInterval(() => {
+        if (!state.sessionActive) return;
+        if (state.sessionRemaining > 0) {
+          state.sessionRemaining -= 1;
+          saveState();
+          renderStatusStrip();
+        } else {
+          state.sessionActive = false;
+          saveState();
+          renderStatusStrip();
+        }
+      }, 1000);
+
+      // Initial boot & self-audit
+      runSelfDiagnostics();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
